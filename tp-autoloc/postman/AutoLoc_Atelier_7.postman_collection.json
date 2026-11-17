@@ -1,0 +1,347 @@
+{
+	"info": {
+		"_postman_id": "a7b7e8d0-atelier-7-autoloc",
+		"name": "AutoLoc - Atelier 7 (Affectation, DTOs & Validation)",
+		"description": "Collection complète de requêtes Postman pour l'Atelier 7 AutoLoc :\n- Affectation & désaffectation véhicule/employé\n- Endpoints DTO (Agence, Véhicule, Employé, Client, Contrat, Paiement, Réservation)\n- Tests de validation Bean Validation (400)\n- Tests d'erreurs d'identifiants (404)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Partie 1 - Agences & Véhicules (Setup)",
+			"item": [
+				{
+					"name": "Créer Agence Lac",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Agence Lac\",\n    \"ville\": \"Tunis\",\n    \"adresse\": \"Les Berges du Lac 2\",\n    \"telephone\": \"+216 71 000 111\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/agences",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"agences"
+							]
+						}
+					}
+				},
+				{
+					"name": "Créer Véhicule",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"immatriculation\": \"250-TN-8888\",\n    \"marque\": \"Toyota\",\n    \"modele\": \"Yaris\",\n    \"categorie\": \"CITADINE\",\n    \"tarifJournalier\": 95.00,\n    \"statut\": \"DISPONIBLE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/vehicules",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vehicules"
+							]
+						}
+					}
+				},
+				{
+					"name": "Créer Employé",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Ben Ali\",\n    \"prenom\": \"Sami\",\n    \"role\": \"AGENT\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/employes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"employes"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Partie 1 - Affectation & Désaffectation",
+			"item": [
+				{
+					"name": "PUT - Affecter Véhicule 1 à Agence 1",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/1/affecter-agence/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vehicules",
+								"1",
+								"affecter-agence",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "PUT - Désaffecter Véhicule 1",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/1/desaffecter-agence",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vehicules",
+								"1",
+								"desaffecter-agence"
+							]
+						}
+					}
+				},
+				{
+					"name": "PUT - Affecter Employé 1 à Agence 1",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/employes/1/affecter-agence/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"employes",
+								"1",
+								"affecter-agence",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "PUT - Désaffecter Employé 1",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/employes/1/desaffecter-agence",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"employes",
+								"1",
+								"desaffecter-agence"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Partie 5 - Tests de Validation (Bean Validation - 400 Bad Request)",
+			"item": [
+				{
+					"name": "ÉCHEC - Client Email Invalide (400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Dupont\",\n    \"prenom\": \"Jean\",\n    \"email\": \"email_invalide_sans_arobase\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/clients",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"clients"
+							]
+						}
+					}
+				},
+				{
+					"name": "SUCCÈS - Client Valide (201)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Dupont\",\n    \"prenom\": \"Jean\",\n    \"email\": \"jean.dupont@email.com\",\n    \"telephone\": \"+216 20 123 456\",\n    \"numPermis\": \"B1234567\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/clients",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"clients"
+							]
+						}
+					}
+				},
+				{
+					"name": "ÉCHEC - Véhicule Sans Immatriculation (400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"marque\": \"Peugeot\",\n    \"modele\": \"208\",\n    \"categorie\": \"CITADINE\",\n    \"tarifJournalier\": 85.00\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/vehicules",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vehicules"
+							]
+						}
+					}
+				},
+				{
+					"name": "ÉCHEC - Paiement Montant Négatif (400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"montant\": -50.00,\n    \"modePaiement\": \"CARTE\",\n    \"contratId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/paiements",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"paiements"
+							]
+						}
+					}
+				},
+				{
+					"name": "ÉCHEC - Réservation Dates Incohérentes (Validateur Personnalisé - 400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"clientId\": 1,\n    \"vehiculeId\": 1,\n    \"dateDebut\": \"2026-12-10\",\n    \"dateFin\": \"2026-12-05\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/reservations",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Tests d'Erreurs 404 (Not Found)",
+			"item": [
+				{
+					"name": "GET Véhicule Inexistant (404)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/99999",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vehicules",
+								"99999"
+							]
+						}
+					}
+				},
+				{
+					"name": "PUT Affecter Véhicule Inexistant (404)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/99999/affecter-agence/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vehicules",
+								"99999",
+								"affecter-agence",
+								"1"
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081/api",
+			"type": "string"
+		}
+	]
+}
