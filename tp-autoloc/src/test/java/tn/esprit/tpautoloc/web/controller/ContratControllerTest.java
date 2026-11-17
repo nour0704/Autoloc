@@ -47,9 +47,9 @@ class ContratControllerTest {
     void testCreateContratSuccess() throws Exception {
         String json = """
             {
-                \"dateSignature\": \"2026-11-02\",
-                \"montantTotal\": 480.00,
-                \"valide\": true
+                "dateSignature": "2026-11-02",
+                "montantTotal": 480.00,
+                "valide": true
             }
             """;
 
@@ -57,7 +57,7 @@ class ContratControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.idContrat").exists())
+                .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.montantTotal").value(480.00));
     }
 
@@ -65,10 +65,10 @@ class ContratControllerTest {
     void testCreateContratWithIdThrowsBadRequest() throws Exception {
         String json = """
             {
-                \"idContrat\": 999,
-                \"dateSignature\": \"2026-11-02\",
-                \"montantTotal\": 480.00,
-                \"valide\": true
+                "id": 999,
+                "dateSignature": "2026-11-02",
+                "montantTotal": 480.00,
+                "valide": true
             }
             """;
 
@@ -89,24 +89,39 @@ class ContratControllerTest {
     }
 
     @Test
-    void testCreateContratWithPaiementsCascade() throws Exception {
-        String json = """
+    void testCreateContratAndPaiement() throws Exception {
+        String contratJson = """
             {
-                \"dateSignature\": \"2026-11-02\",
-                \"montantTotal\": 480.00,
-                \"valide\": true,
-                \"paiements\": [
-                    { \"montant\": 150.00, \"datePaiement\": \"2026-11-02\", \"modePaiement\": \"CARTE\" },
-                    { \"montant\": 330.00, \"datePaiement\": \"2026-11-06\", \"modePaiement\": \"VIREMENT\" }
-                ]
+                "dateSignature": "2026-11-02",
+                "montantTotal": 480.00,
+                "valide": true
             }
             """;
 
-        mockMvc.perform(post("/contrats")
+        String response = mockMvc.perform(post("/contrats")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
+                        .content(contratJson))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.paiements").isArray());
+                .andExpect(jsonPath("$.id").exists())
+                .andReturn().getResponse().getContentAsString();
+
+        Integer contratId = com.jayway.jsonpath.JsonPath.read(response, "$.id");
+
+        String paiementJson = String.format("""
+            {
+                "montant": 150.00,
+                "datePaiement": "2026-11-02",
+                "modePaiement": "CARTE",
+                "contratId": %d
+            }
+            """, contratId);
+
+        mockMvc.perform(post("/paiements")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(paiementJson))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").exists())
+                .andExpect(jsonPath("$.montant").value(150.00));
     }
 
     @Test

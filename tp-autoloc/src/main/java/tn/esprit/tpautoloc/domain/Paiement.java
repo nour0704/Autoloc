@@ -2,11 +2,7 @@ package tn.esprit.tpautoloc.domain;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 import tn.esprit.tpautoloc.domain.enums.ModePaiement;
 
 import java.math.BigDecimal;
@@ -19,6 +15,7 @@ import java.util.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @ToString(exclude = "contrat")
 public class Paiement {
     @Id
@@ -33,4 +30,12 @@ public class Paiement {
     @ManyToOne
     @JsonBackReference("contrat-paiements")
     private Contrat contrat;
+
+    public Long getId() {
+        return idPaiement;
+    }
+
+    public void setId(Long id) {
+        this.idPaiement = id;
+    }
 }

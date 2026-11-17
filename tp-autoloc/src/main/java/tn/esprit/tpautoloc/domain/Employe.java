@@ -1,11 +1,7 @@
 package tn.esprit.tpautoloc.domain;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 import tn.esprit.tpautoloc.domain.enums.RoleEmploye;
 
 import java.util.*;
@@ -16,6 +12,7 @@ import java.util.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @ToString(exclude = "agence")
 public class Employe {
     @Id
@@ -29,4 +26,12 @@ public class Employe {
 
     @ManyToOne
     private Agence agence;
+
+    public Long getId() {
+        return idEmploye;
+    }
+
+    public void setId(Long id) {
+        this.idEmploye = id;
+    }
 }

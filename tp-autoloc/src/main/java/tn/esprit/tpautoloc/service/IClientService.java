@@ -1,13 +1,26 @@
 package tn.esprit.tpautoloc.service;
 
-import tn.esprit.tpautoloc.domain.Client;
+import tn.esprit.tpautoloc.web.dto.ClientDTO;
+
 import java.util.List;
 
 public interface IClientService {
-    Client create(Client client);
-    Client findById(Long id);
-    List<Client> findAll();
-    Client update(Long id, Client client);
+    ClientDTO creer(ClientDTO dto);
+    default ClientDTO create(ClientDTO dto) {
+        return creer(dto);
+    }
+
+    ClientDTO obtenirParId(Long id);
+    default ClientDTO findById(Long id) {
+        return obtenirParId(id);
+    }
+
+    List<ClientDTO> listerToutes();
+    default List<ClientDTO> findAll() {
+        return listerToutes();
+    }
+
+    ClientDTO update(Long id, ClientDTO dto);
     void deleteById(Long id);
     long count();
     boolean existsById(Long id);

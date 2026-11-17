@@ -2,11 +2,7 @@ package tn.esprit.tpautoloc.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 import tn.esprit.tpautoloc.domain.enums.CategorieVehicule;
 import tn.esprit.tpautoloc.domain.enums.StatutVehicule;
 
@@ -19,6 +15,7 @@ import java.util.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @ToString(exclude = {"agence", "reservations", "maintenances", "equipements"})
 public class Vehicule {
     @Id
@@ -50,4 +47,12 @@ public class Vehicule {
     @ManyToMany
     @JsonIgnore
     private Set<Equipement> equipements;
+
+    public Long getId() {
+        return idVehicule;
+    }
+
+    public void setId(Long id) {
+        this.idVehicule = id;
+    }
 }

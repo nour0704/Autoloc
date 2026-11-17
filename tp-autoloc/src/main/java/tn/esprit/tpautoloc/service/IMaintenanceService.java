@@ -1,13 +1,26 @@
 package tn.esprit.tpautoloc.service;
 
-import tn.esprit.tpautoloc.domain.Maintenance;
+import tn.esprit.tpautoloc.web.dto.MaintenanceDTO;
+
 import java.util.List;
 
 public interface IMaintenanceService {
-    Maintenance create(Maintenance maintenance);
-    Maintenance findById(Long id);
-    List<Maintenance> findAll();
-    Maintenance update(Long id, Maintenance maintenance);
+    MaintenanceDTO creer(MaintenanceDTO dto);
+    default MaintenanceDTO create(MaintenanceDTO dto) {
+        return creer(dto);
+    }
+
+    MaintenanceDTO obtenirParId(Long id);
+    default MaintenanceDTO findById(Long id) {
+        return obtenirParId(id);
+    }
+
+    List<MaintenanceDTO> listerToutes();
+    default List<MaintenanceDTO> findAll() {
+        return listerToutes();
+    }
+
+    MaintenanceDTO update(Long id, MaintenanceDTO dto);
     void deleteById(Long id);
     long count();
     boolean existsById(Long id);

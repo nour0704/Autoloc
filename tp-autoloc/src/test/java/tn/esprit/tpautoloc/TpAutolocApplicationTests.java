@@ -9,6 +9,7 @@ import tn.esprit.tpautoloc.domain.*;
 import tn.esprit.tpautoloc.domain.enums.*;
 import tn.esprit.tpautoloc.repository.*;
 import tn.esprit.tpautoloc.service.*;
+import tn.esprit.tpautoloc.web.dto.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -18,7 +19,7 @@ import java.util.List;
 class TpAutolocApplicationTests {
 
     // ========================================================
-    // INJECTION DES SERVICES (ATELIER 4)
+    // INJECTION DES SERVICES (ATELIER 4 / ATELIER 7 DTO)
     // ========================================================
     @Autowired
     private IAgenceService agenceService;
@@ -54,66 +55,67 @@ class TpAutolocApplicationTests {
     private IAgenceRepository agenceRepository;
 
     @Autowired
-    private IVehiculeRepository vehiculeRepository;
-
-    @Autowired
     private IClientRepository clientRepository;
 
     @Autowired
-    private IContratRepository contratRepository;
+    private IVehiculeRepository vehiculeRepository;
 
     @Autowired
     private IEmployeRepository employeRepository;
 
     @Autowired
+    private IContratRepository contratRepository;
+
+    @Autowired
     private IPaiementRepository paiementRepository;
 
     @Autowired
-    private IEquipementRepository equipementRepository;
+    private IReservationRepository reservationRepository;
 
     @Autowired
     private IMaintenanceRepository maintenanceRepository;
 
     @Autowired
-    private IReservationRepository reservationRepository;
+    private IEquipementRepository equipementRepository;
 
     // ========================================================
-    // ATELIER 4 - PARTIE 2 : TEST GUIDE DE AGENCE SERVICE
+    // ATELIER 4 / 7 : TEST GUIDE DE AGENCE SERVICE (DTO)
     // ========================================================
     @Test
     void testAgenceService() {
-        System.out.println("========== ATELIER 4 - PARTIE 2 : TEST AGENCE SERVICE ==========");
+        System.out.println("========== TEST AGENCE SERVICE ==========");
 
-        // 1. Créer une instance d'Agence avec les attributs disponibles
-        Agence agence = new Agence();
-        agence.setNom("AutoLoc Ennasr");
-        agence.setVille("Ariana");
-        agence.setAdresse("Avenue Hedi Nouira");
-        agence.setTelephone("70123456");
+        // 1. Créer une instance d'AgenceDTO
+        AgenceDTO agence = AgenceDTO.builder()
+                .nom("AutoLoc Ennasr")
+                .ville("Ariana")
+                .adresse("Avenue Hedi Nouira")
+                .telephone("70123456")
+                .build();
 
         // 2. Enregistrer l'agence avec create()
-        Agence savedAgence = agenceService.create(agence);
+        AgenceDTO savedAgence = agenceService.create(agence);
         assertNotNull(savedAgence, "L'agence créée ne doit pas être null");
-        assertNotNull(savedAgence.getIdAgence(), "L'id de l'agence doit être généré");
+        assertNotNull(savedAgence.getId(), "L'id de l'agence doit être généré");
 
         // 3. Afficher l'objet retourné
         System.out.println("[create] Agence créée : " + savedAgence);
 
         // 4. Afficher toutes les agences avec findAll()
-        List<Agence> agences = agenceService.findAll();
+        List<AgenceDTO> agences = agenceService.findAll();
         assertNotNull(agences);
         assertFalse(agences.isEmpty(), "La liste des agences ne doit pas être vide");
         System.out.println("[findAll] Liste des agences : " + agences);
 
         // 5. Récupérer une agence avec findById() et afficher le résultat
-        Agence foundAgence = agenceService.findById(savedAgence.getIdAgence());
+        AgenceDTO foundAgence = agenceService.findById(savedAgence.getId());
         assertNotNull(foundAgence);
         assertEquals("AutoLoc Ennasr", foundAgence.getNom());
         System.out.println("[findById] Agence trouvée : " + foundAgence);
 
         // Test update()
         savedAgence.setAdresse("Avenue Hedi Nouira Résidence Les Pins");
-        Agence updatedAgence = agenceService.update(savedAgence.getIdAgence(), savedAgence);
+        AgenceDTO updatedAgence = agenceService.update(savedAgence.getId(), savedAgence);
         assertEquals("Avenue Hedi Nouira Résidence Les Pins", updatedAgence.getAdresse());
         System.out.println("[update] Agence modifiée : " + updatedAgence);
 
@@ -123,7 +125,7 @@ class TpAutolocApplicationTests {
         System.out.println("[count] Nombre total d'agences : " + count);
 
         // 7. Supprimer l'agence avec deleteById(), puis vérifier qu'elle n'existe plus
-        Long idToDelete = savedAgence.getIdAgence();
+        Long idToDelete = savedAgence.getId();
         agenceService.deleteById(idToDelete);
         boolean existsAfterDelete = agenceService.existsById(idToDelete);
         assertFalse(existsAfterDelete, "L'agence ne doit plus exister après deleteById()");
@@ -132,54 +134,56 @@ class TpAutolocApplicationTests {
     }
 
     // ========================================================
-    // ATELIER 4 - PARTIE 3 : TEST GUIDE DE CLIENT SERVICE
+    // ATELIER 4 / 7 : TEST GUIDE DE CLIENT SERVICE (DTO)
     // ========================================================
     @Test
     void testClientService() {
-        System.out.println("========== ATELIER 4 - PARTIE 3 : TEST CLIENT SERVICE ==========");
+        System.out.println("========== TEST CLIENT SERVICE ==========");
 
-        // 1. Créer deux clients en utilisant les attributs réellement présents dans l'entité Client
-        Client client1 = new Client();
-        client1.setNom("Ayari");
-        client1.setPrenom("Yassine");
-        client1.setEmail("yassine.ayari@esprit.tn");
-        client1.setTelephone("50112233");
-        client1.setNumPermis("PERMIS-001");
-        client1.setDateInscription(LocalDate.now());
+        // 1. Créer deux clients en utilisant ClientDTO
+        ClientDTO client1 = ClientDTO.builder()
+                .nom("Ayari")
+                .prenom("Yassine")
+                .email("yassine.ayari@esprit.tn")
+                .telephone("50112233")
+                .numPermis("PERMIS-001")
+                .dateInscription(LocalDate.now())
+                .build();
 
-        Client client2 = new Client();
-        client2.setNom("Kacem");
-        client2.setPrenom("Nour");
-        client2.setEmail("nour.kacem@esprit.tn");
-        client2.setTelephone("55443322");
-        client2.setNumPermis("PERMIS-002");
-        client2.setDateInscription(LocalDate.now());
+        ClientDTO client2 = ClientDTO.builder()
+                .nom("Kacem")
+                .prenom("Nour")
+                .email("nour.kacem@esprit.tn")
+                .telephone("55443322")
+                .numPermis("PERMIS-002")
+                .dateInscription(LocalDate.now())
+                .build();
 
         // 2. Enregistrer les deux clients
-        Client saved1 = clientService.create(client1);
-        Client saved2 = clientService.create(client2);
+        ClientDTO saved1 = clientService.create(client1);
+        ClientDTO saved2 = clientService.create(client2);
         assertNotNull(saved1);
-        assertNotNull(saved1.getIdClient());
+        assertNotNull(saved1.getId());
         assertNotNull(saved2);
-        assertNotNull(saved2.getIdClient());
+        assertNotNull(saved2.getId());
         System.out.println("[create] Client 1 créé : " + saved1);
         System.out.println("[create] Client 2 créé : " + saved2);
 
         // 3. Afficher la liste avec findAll()
-        List<Client> clients = clientService.findAll();
+        List<ClientDTO> clients = clientService.findAll();
         assertNotNull(clients);
         assertTrue(clients.size() >= 2);
         System.out.println("[findAll] Liste des clients : " + clients);
 
         // 4. Rechercher un client avec findById()
-        Client foundClient = clientService.findById(saved1.getIdClient());
+        ClientDTO foundClient = clientService.findById(saved1.getId());
         assertNotNull(foundClient);
         assertEquals("Ayari", foundClient.getNom());
         System.out.println("[findById] Client trouvé : " + foundClient);
 
         // Test update()
         saved1.setTelephone("50999888");
-        Client updatedClient = clientService.update(saved1.getIdClient(), saved1);
+        ClientDTO updatedClient = clientService.update(saved1.getId(), saved1);
         assertEquals("50999888", updatedClient.getTelephone());
         System.out.println("[update] Client modifié : " + updatedClient);
 
@@ -189,7 +193,7 @@ class TpAutolocApplicationTests {
         System.out.println("[count] Nombre total de clients : " + count);
 
         // 6. Supprimer le client avec deleteById(), puis vérifier qu'il n'existe plus
-        Long idToDelete = saved2.getIdClient();
+        Long idToDelete = saved2.getId();
         clientService.deleteById(idToDelete);
         boolean existsAfterDelete = clientService.existsById(idToDelete);
         assertFalse(existsAfterDelete);
@@ -198,35 +202,36 @@ class TpAutolocApplicationTests {
     }
 
     // ========================================================
-    // ATELIER 4 - PARTIE 4 : TEST GUIDE DE VEHICULE SERVICE
+    // ATELIER 4 / 7 : TEST GUIDE DE VEHICULE SERVICE (DTO)
     // ========================================================
     @Test
     void testVehiculeService() {
-        System.out.println("========== ATELIER 4 - PARTIE 4 : TEST VEHICULE SERVICE ==========");
+        System.out.println("========== TEST VEHICULE SERVICE ==========");
 
-        // 1. Créer un véhicule avec les attributs de l'entité Vehicule
-        Vehicule vehicule = new Vehicule();
-        vehicule.setImmatriculation("240-TN-1122");
-        vehicule.setMarque("Volkswagen");
-        vehicule.setModele("Golf 8");
-        vehicule.setCategorie(CategorieVehicule.BERLINE);
-        vehicule.setTarifJournalier(new BigDecimal("150.00"));
-        vehicule.setStatut(StatutVehicule.DISPONIBLE);
+        // 1. Créer un véhicule avec VehiculeDTO
+        VehiculeDTO vehicule = VehiculeDTO.builder()
+                .immatriculation("240-TN-1122")
+                .marque("Volkswagen")
+                .modele("Golf 8")
+                .categorie(CategorieVehicule.BERLINE)
+                .tarifJournalier(new BigDecimal("150.00"))
+                .statut(StatutVehicule.DISPONIBLE)
+                .build();
 
         // 2. Enregistrer le véhicule
-        Vehicule savedVehicule = vehiculeService.create(vehicule);
+        VehiculeDTO savedVehicule = vehiculeService.create(vehicule);
         assertNotNull(savedVehicule);
-        assertNotNull(savedVehicule.getIdVehicule());
+        assertNotNull(savedVehicule.getId());
         System.out.println("[create] Véhicule créé : " + savedVehicule);
 
         // 3. Afficher tous les véhicules avec findAll()
-        List<Vehicule> vehicules = vehiculeService.findAll();
+        List<VehiculeDTO> vehicules = vehiculeService.findAll();
         assertNotNull(vehicules);
         assertFalse(vehicules.isEmpty());
         System.out.println("[findAll] Liste des véhicules : " + vehicules);
 
         // 4. Rechercher une voiture avec findById()
-        Vehicule foundVehicule = vehiculeService.findById(savedVehicule.getIdVehicule());
+        VehiculeDTO foundVehicule = vehiculeService.findById(savedVehicule.getId());
         assertNotNull(foundVehicule);
         assertEquals("Volkswagen", foundVehicule.getMarque());
         System.out.println("[findById] Véhicule trouvé : " + foundVehicule);
@@ -234,7 +239,7 @@ class TpAutolocApplicationTests {
         // Test update()
         savedVehicule.setTarifJournalier(new BigDecimal("165.00"));
         savedVehicule.setStatut(StatutVehicule.LOUE);
-        Vehicule updatedVehicule = vehiculeService.update(savedVehicule.getIdVehicule(), savedVehicule);
+        VehiculeDTO updatedVehicule = vehiculeService.update(savedVehicule.getId(), savedVehicule);
         assertEquals(new BigDecimal("165.00"), updatedVehicule.getTarifJournalier());
         assertEquals(StatutVehicule.LOUE, updatedVehicule.getStatut());
         System.out.println("[update] Véhicule modifié : " + updatedVehicule);
@@ -245,7 +250,7 @@ class TpAutolocApplicationTests {
         System.out.println("[count] Nombre total de véhicules : " + count);
 
         // 6. Supprimer le véhicule avec deleteById()
-        Long idToDelete = savedVehicule.getIdVehicule();
+        Long idToDelete = savedVehicule.getId();
         vehiculeService.deleteById(idToDelete);
         boolean existsAfterDelete = vehiculeService.existsById(idToDelete);
         assertFalse(existsAfterDelete);
@@ -254,189 +259,175 @@ class TpAutolocApplicationTests {
     }
 
     // ========================================================
-    // ATELIER 4 - PARTIE 5 : EXERCICE AUTONOME
+    // ATELIER 4 / 7 : EXERCICES AUTONOMES (DTO)
     // ========================================================
 
-    /**
-     * Choix 1 : IEmployeService
-     */
     @Test
     void testEmployeService() {
-        System.out.println("========== ATELIER 4 - PARTIE 5 : TEST EMPLOYE SERVICE ==========");
+        System.out.println("========== TEST EMPLOYE SERVICE ==========");
 
         // 1. Création avec create()
-        Employe employe = new Employe();
-        employe.setNom("Mejri");
-        employe.setPrenom("Hassen");
-        employe.setRole(RoleEmploye.MANAGER);
+        EmployeDTO employe = EmployeDTO.builder()
+                .nom("Mejri")
+                .prenom("Hassen")
+                .role(RoleEmploye.MANAGER)
+                .build();
 
-        Employe savedEmploye = employeService.create(employe);
+        EmployeDTO savedEmploye = employeService.create(employe);
         assertNotNull(savedEmploye);
-        assertNotNull(savedEmploye.getIdEmploye());
+        assertNotNull(savedEmploye.getId());
         System.out.println("[create] Employé créé : " + savedEmploye);
 
         // 2. Lecture avec findById() et findAll()
-        Employe found = employeService.findById(savedEmploye.getIdEmploye());
+        EmployeDTO found = employeService.findById(savedEmploye.getId());
         assertNotNull(found);
         System.out.println("[findById] Employé trouvé : " + found);
 
-        List<Employe> employes = employeService.findAll();
+        List<EmployeDTO> employes = employeService.findAll();
         assertFalse(employes.isEmpty());
         System.out.println("[findAll] Liste des employés : " + employes);
 
         // 3. Vérification avec existsById()
-        boolean exists = employeService.existsById(savedEmploye.getIdEmploye());
+        boolean exists = employeService.existsById(savedEmploye.getId());
         assertTrue(exists);
         System.out.println("[existsById] Existe : " + exists);
 
         // 4. Suppression avec deleteById()
-        employeService.deleteById(savedEmploye.getIdEmploye());
-        boolean existsAfterDelete = employeService.existsById(savedEmploye.getIdEmploye());
+        employeService.deleteById(savedEmploye.getId());
+        boolean existsAfterDelete = employeService.existsById(savedEmploye.getId());
         assertFalse(existsAfterDelete);
         System.out.println("[deleteById] Employé supprimé. Existe encore ? " + existsAfterDelete);
         System.out.println("=================================================================\n");
     }
 
-    /**
-     * Choix 2 : IEquipementService
-     */
     @Test
     void testEquipementService() {
-        System.out.println("========== ATELIER 4 - PARTIE 5 : TEST EQUIPEMENT SERVICE ==========");
+        System.out.println("========== TEST EQUIPEMENT SERVICE ==========");
 
         // 1. Création avec create()
-        Equipement equipement = new Equipement();
-        equipement.setLibelle("Siège Bébé Confort");
+        EquipementDTO equipement = EquipementDTO.builder()
+                .libelle("Siège Bébé Confort")
+                .build();
 
-        Equipement savedEquipement = equipementService.create(equipement);
+        EquipementDTO savedEquipement = equipementService.create(equipement);
         assertNotNull(savedEquipement);
-        assertNotNull(savedEquipement.getIdEquipement());
+        assertNotNull(savedEquipement.getId());
         System.out.println("[create] Equipement créé : " + savedEquipement);
 
         // 2. Lecture avec findById() et findAll()
-        Equipement found = equipementService.findById(savedEquipement.getIdEquipement());
+        EquipementDTO found = equipementService.findById(savedEquipement.getId());
         assertNotNull(found);
         System.out.println("[findById] Equipement trouvé : " + found);
 
-        List<Equipement> equipements = equipementService.findAll();
+        List<EquipementDTO> equipements = equipementService.findAll();
         assertFalse(equipements.isEmpty());
         System.out.println("[findAll] Liste des équipements : " + equipements);
 
         // 3. Vérification avec existsById()
-        boolean exists = equipementService.existsById(savedEquipement.getIdEquipement());
+        boolean exists = equipementService.existsById(savedEquipement.getId());
         assertTrue(exists);
         System.out.println("[existsById] Existe : " + exists);
 
         // 4. Suppression avec deleteById()
-        equipementService.deleteById(savedEquipement.getIdEquipement());
-        boolean existsAfterDelete = equipementService.existsById(savedEquipement.getIdEquipement());
+        equipementService.deleteById(savedEquipement.getId());
+        boolean existsAfterDelete = equipementService.existsById(savedEquipement.getId());
         assertFalse(existsAfterDelete);
         System.out.println("[deleteById] Equipement supprimé. Existe encore ? " + existsAfterDelete);
         System.out.println("====================================================================\n");
     }
 
-    /**
-     * Choix 3 : IContratService
-     */
     @Test
     void testContratService() {
-        System.out.println("========== ATELIER 4 - PARTIE 5 : TEST CONTRAT SERVICE ==========");
+        System.out.println("========== TEST CONTRAT SERVICE ==========");
 
         // 1. Création avec create()
-        Contrat contrat = new Contrat();
-        contrat.setDateSignature(LocalDate.now());
-        contrat.setMontantTotal(new BigDecimal("680.00"));
-        contrat.setValide(true);
+        ContratDTO contrat = ContratDTO.builder()
+                .dateSignature(LocalDate.now())
+                .montantTotal(new BigDecimal("680.00"))
+                .valide(true)
+                .build();
 
-        Contrat savedContrat = contratService.create(contrat);
+        ContratDTO savedContrat = contratService.create(contrat);
         assertNotNull(savedContrat);
-        assertNotNull(savedContrat.getIdContrat());
+        assertNotNull(savedContrat.getId());
         System.out.println("[create] Contrat créé : " + savedContrat);
 
         // 2. Lecture avec findById() et findAll()
-        Contrat found = contratService.findById(savedContrat.getIdContrat());
+        ContratDTO found = contratService.findById(savedContrat.getId());
         assertNotNull(found);
         System.out.println("[findById] Contrat trouvé : " + found);
 
-        List<Contrat> contrats = contratService.findAll();
+        List<ContratDTO> contrats = contratService.findAll();
         assertFalse(contrats.isEmpty());
         System.out.println("[findAll] Liste des contrats : " + contrats);
 
         // 3. Vérification avec existsById()
-        boolean exists = contratService.existsById(savedContrat.getIdContrat());
+        boolean exists = contratService.existsById(savedContrat.getId());
         assertTrue(exists);
         System.out.println("[existsById] Existe : " + exists);
 
         // 4. Suppression avec deleteById()
-        contratService.deleteById(savedContrat.getIdContrat());
-        boolean existsAfterDelete = contratService.existsById(savedContrat.getIdContrat());
+        contratService.deleteById(savedContrat.getId());
+        boolean existsAfterDelete = contratService.existsById(savedContrat.getId());
         assertFalse(existsAfterDelete);
         System.out.println("[deleteById] Contrat supprimé. Existe encore ? " + existsAfterDelete);
         System.out.println("=================================================================\n");
     }
 
-    /**
-     * Complément : Test de IMaintenanceService
-     */
     @Test
     void testMaintenanceService() {
         System.out.println("========== TEST MAINTENANCE SERVICE ==========");
-        Maintenance maintenance = new Maintenance();
-        maintenance.setDateDebut(LocalDate.now());
-        maintenance.setDateFin(LocalDate.now().plusDays(3));
-        maintenance.setDescription("Révision freinage et disques");
+        MaintenanceDTO maintenance = MaintenanceDTO.builder()
+                .dateDebut(LocalDate.now())
+                .dateFin(LocalDate.now().plusDays(3))
+                .description("Révision freinage et disques")
+                .build();
 
-        Maintenance saved = maintenanceService.create(maintenance);
+        MaintenanceDTO saved = maintenanceService.create(maintenance);
         assertNotNull(saved);
-        assertNotNull(saved.getIdMaintenance());
+        assertNotNull(saved.getId());
         System.out.println("[create] Maintenance créée : " + saved);
 
-        Maintenance found = maintenanceService.findById(saved.getIdMaintenance());
+        MaintenanceDTO found = maintenanceService.findById(saved.getId());
         assertNotNull(found);
         System.out.println("[findById] Maintenance trouvée : " + found);
 
-        maintenanceService.deleteById(saved.getIdMaintenance());
-        assertFalse(maintenanceService.existsById(saved.getIdMaintenance()));
+        maintenanceService.deleteById(saved.getId());
+        assertFalse(maintenanceService.existsById(saved.getId()));
         System.out.println("[deleteById] Maintenance supprimée.");
         System.out.println("==============================================\n");
     }
 
-    /**
-     * Complément : Test de IReservationService
-     */
     @Test
     void testReservationService() {
         System.out.println("========== TEST RESERVATION SERVICE ==========");
-        Reservation reservation = new Reservation();
-        reservation.setDateDebut(LocalDate.now());
-        reservation.setDateFin(LocalDate.now().plusDays(4));
-        reservation.setStatut(StatutReservation.CONFIRMEE);
+        ReservationRequestDTO reservation = ReservationRequestDTO.builder()
+                .dateDebut(LocalDate.now())
+                .dateFin(LocalDate.now().plusDays(4))
+                .build();
 
-        Reservation saved = reservationService.create(reservation);
+        ReservationResponseDTO saved = reservationService.create(reservation);
         assertNotNull(saved);
-        assertNotNull(saved.getIdReservation());
+        assertNotNull(saved.getId());
         System.out.println("[create] Réservation créée : " + saved);
 
-        Reservation found = reservationService.findById(saved.getIdReservation());
+        ReservationResponseDTO found = reservationService.findById(saved.getId());
         assertNotNull(found);
         System.out.println("[findById] Réservation trouvée : " + found);
 
-        reservationService.deleteById(saved.getIdReservation());
-        assertFalse(reservationService.existsById(saved.getIdReservation()));
+        reservationService.deleteById(saved.getId());
+        assertFalse(reservationService.existsById(saved.getId()));
         System.out.println("[deleteById] Réservation supprimée.");
         System.out.println("==============================================\n");
     }
 
-    /**
-     * Complément : Test de IPaiementService (Lecture seule)
-     */
     @Test
     void testPaiementService() {
         System.out.println("========== TEST PAIEMENT SERVICE ==========");
         long count = paiementService.count();
         System.out.println("[count] Nombre de paiements : " + count);
 
-        List<Paiement> list = paiementService.findAll();
+        List<PaiementDTO> list = paiementService.findAll();
         assertNotNull(list);
         System.out.println("[findAll] Paiements existants : " + list.size());
         System.out.println("===========================================\n");

@@ -7,9 +7,10 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.tpautoloc.domain.Employe;
 import tn.esprit.tpautoloc.service.IEmployeService;
+import tn.esprit.tpautoloc.web.dto.EmployeDTO;
 
 import java.util.List;
 
@@ -24,8 +25,8 @@ public class EmployeController {
     @Operation(summary = "Lister tous les employés")
     @ApiResponse(responseCode = "200", description = "Liste des employés récupérée avec succès")
     @GetMapping
-    public List<Employe> findAll() {
-        return employeService.findAll();
+    public ResponseEntity<List<EmployeDTO>> findAll() {
+        return ResponseEntity.ok(employeService.findAll());
     }
 
     @Operation(summary = "Consulter un employé par identifiant")
@@ -34,31 +35,31 @@ public class EmployeController {
             @ApiResponse(responseCode = "404", description = "Employé introuvable")
     })
     @GetMapping("/{id}")
-    public Employe findById(@Parameter(description = "Identifiant de l'employé") @PathVariable Long id) {
-        return employeService.findById(id);
+    public ResponseEntity<EmployeDTO> findById(@Parameter(description = "Identifiant de l'employé") @PathVariable Long id) {
+        return ResponseEntity.ok(employeService.findById(id));
     }
 
     @Operation(summary = "Créer un nouvel employé")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Employé créé avec succès"),
-            @ApiResponse(responseCode = "400", description = "Nom ou rôle vide, ou identifiant déjà fourni")
+            @ApiResponse(responseCode = "400", description = "Nom obligatoire vide ou identifiant déjà fourni")
     })
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public Employe create(@RequestBody Employe employe) {
-        return employeService.create(employe);
+    public ResponseEntity<EmployeDTO> creer(@RequestBody EmployeDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(employeService.creer(dto));
     }
 
     @Operation(summary = "Modifier un employé existant")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Employé modifié avec succès"),
             @ApiResponse(responseCode = "404", description = "Employé introuvable"),
-            @ApiResponse(responseCode = "400", description = "Données invalides")
+            @ApiResponse(responseCode = "400", description = "Nom obligatoire vide")
     })
     @PutMapping("/{id}")
-    public Employe update(@Parameter(description = "Identifiant de l'employé") @PathVariable Long id,
-                          @RequestBody Employe employe) {
-        return employeService.update(id, employe);
+    public ResponseEntity<EmployeDTO> update(@Parameter(description = "Identifiant de l'employé") @PathVariable Long id,
+                                             @RequestBody EmployeDTO dto) {
+        return ResponseEntity.ok(employeService.update(id, dto));
     }
 
     @Operation(summary = "Supprimer un employé")
@@ -67,8 +68,31 @@ public class EmployeController {
             @ApiResponse(responseCode = "404", description = "Employé introuvable")
     })
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteById(@Parameter(description = "Identifiant de l'employé") @PathVariable Long id) {
+    public ResponseEntity<Void> deleteById(@Parameter(description = "Identifiant de l'employé") @PathVariable Long id) {
         employeService.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Affecter un employé à une agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Employé affecté à l'agence avec succès"),
+            @ApiResponse(responseCode = "404", description = "Employé ou agence introuvable")
+    })
+    @PutMapping("/{employeId}/affecter-agence/{agenceId}")
+    public ResponseEntity<EmployeDTO> affecterEmployeAAgence(
+            @Parameter(description = "Identifiant de l'employé") @PathVariable Long employeId,
+            @Parameter(description = "Identifiant de l'agence") @PathVariable Long agenceId) {
+        return ResponseEntity.ok(employeService.affecterEmployeAAgence(employeId, agenceId));
+    }
+
+    @Operation(summary = "Désaffecter un employé de son agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Employé désaffecté avec succès"),
+            @ApiResponse(responseCode = "404", description = "Employé introuvable")
+    })
+    @PutMapping("/{employeId}/desaffecter-agence")
+    public ResponseEntity<EmployeDTO> desaffecterEmployeDeAgence(
+            @Parameter(description = "Identifiant de l'employé") @PathVariable Long employeId) {
+        return ResponseEntity.ok(employeService.desaffecterEmployeDeAgence(employeId));
     }
 }

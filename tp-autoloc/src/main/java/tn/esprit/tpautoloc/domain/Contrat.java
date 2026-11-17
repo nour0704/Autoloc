@@ -3,11 +3,7 @@ package tn.esprit.tpautoloc.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -19,6 +15,7 @@ import java.util.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @ToString(exclude = {"reservation", "paiements"})
 public class Contrat {
     @Id
@@ -35,4 +32,12 @@ public class Contrat {
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     @JsonManagedReference("contrat-paiements")
     private Set<Paiement> paiements = new HashSet<>();
+
+    public Long getId() {
+        return idContrat;
+    }
+
+    public void setId(Long id) {
+        this.idContrat = id;
+    }
 }

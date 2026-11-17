@@ -1,13 +1,27 @@
 package tn.esprit.tpautoloc.service;
 
-import tn.esprit.tpautoloc.domain.Reservation;
+import tn.esprit.tpautoloc.web.dto.ReservationRequestDTO;
+import tn.esprit.tpautoloc.web.dto.ReservationResponseDTO;
+
 import java.util.List;
 
 public interface IReservationService {
-    Reservation create(Reservation reservation);
-    Reservation findById(Long id);
-    List<Reservation> findAll();
-    Reservation update(Long id, Reservation reservation);
+    ReservationResponseDTO creer(ReservationRequestDTO dto);
+    default ReservationResponseDTO create(ReservationRequestDTO dto) {
+        return creer(dto);
+    }
+
+    ReservationResponseDTO obtenirParId(Long id);
+    default ReservationResponseDTO findById(Long id) {
+        return obtenirParId(id);
+    }
+
+    List<ReservationResponseDTO> listerToutes();
+    default List<ReservationResponseDTO> findAll() {
+        return listerToutes();
+    }
+
+    ReservationResponseDTO update(Long id, ReservationRequestDTO dto);
     void deleteById(Long id);
     long count();
     boolean existsById(Long id);

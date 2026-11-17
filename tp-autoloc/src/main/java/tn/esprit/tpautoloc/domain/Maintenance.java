@@ -1,11 +1,7 @@
 package tn.esprit.tpautoloc.domain;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 
 import java.time.LocalDate;
 import java.util.*;
@@ -16,6 +12,7 @@ import java.util.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @ToString(exclude = "vehicule")
 public class Maintenance {
     @Id
@@ -27,4 +24,12 @@ public class Maintenance {
 
     @ManyToOne
     private Vehicule vehicule;
+
+    public Long getId() {
+        return idMaintenance;
+    }
+
+    public void setId(Long id) {
+        this.idMaintenance = id;
+    }
 }
