@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,7 +46,7 @@ public class AgenceController {
             @ApiResponse(responseCode = "400", description = "Nom obligatoire vide ou identifiant déjà fourni")
     })
     @PostMapping
-    public ResponseEntity<AgenceDTO> creer(@RequestBody AgenceDTO dto) {
+    public ResponseEntity<AgenceDTO> creer(@Valid @RequestBody AgenceDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(agenceService.creer(dto));
     }
@@ -58,7 +59,7 @@ public class AgenceController {
     })
     @PutMapping("/{id}")
     public ResponseEntity<AgenceDTO> update(@Parameter(description = "Identifiant de l'agence") @PathVariable Long id,
-                                            @RequestBody AgenceDTO dto) {
+                                            @Valid @RequestBody AgenceDTO dto) {
         return ResponseEntity.ok(agenceService.update(id, dto));
     }
 

@@ -137,6 +137,6 @@ class ContratControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.statut").value(400));
+                .andExpect(jsonPath("$.nom").exists());
     }
 }

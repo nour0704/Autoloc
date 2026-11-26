@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,7 +46,7 @@ public class MaintenanceController {
             @ApiResponse(responseCode = "400", description = "Données invalides ou identifiant déjà fourni")
     })
     @PostMapping
-    public ResponseEntity<MaintenanceDTO> creer(@RequestBody MaintenanceDTO dto) {
+    public ResponseEntity<MaintenanceDTO> creer(@Valid @RequestBody MaintenanceDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(maintenanceService.creer(dto));
     }
@@ -58,7 +59,7 @@ public class MaintenanceController {
     })
     @PutMapping("/{id}")
     public ResponseEntity<MaintenanceDTO> update(@Parameter(description = "Identifiant de la maintenance") @PathVariable Long id,
-                                                 @RequestBody MaintenanceDTO dto) {
+                                                 @Valid @RequestBody MaintenanceDTO dto) {
         return ResponseEntity.ok(maintenanceService.update(id, dto));
     }
 

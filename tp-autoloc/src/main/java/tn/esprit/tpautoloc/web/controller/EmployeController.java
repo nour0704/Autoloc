@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,7 +46,7 @@ public class EmployeController {
             @ApiResponse(responseCode = "400", description = "Nom obligatoire vide ou identifiant déjà fourni")
     })
     @PostMapping
-    public ResponseEntity<EmployeDTO> creer(@RequestBody EmployeDTO dto) {
+    public ResponseEntity<EmployeDTO> creer(@Valid @RequestBody EmployeDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(employeService.creer(dto));
     }
@@ -58,7 +59,7 @@ public class EmployeController {
     })
     @PutMapping("/{id}")
     public ResponseEntity<EmployeDTO> update(@Parameter(description = "Identifiant de l'employé") @PathVariable Long id,
-                                             @RequestBody EmployeDTO dto) {
+                                             @Valid @RequestBody EmployeDTO dto) {
         return ResponseEntity.ok(employeService.update(id, dto));
     }
 

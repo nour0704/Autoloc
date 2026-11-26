@@ -23,6 +23,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class ValidationTest {
 
     @Autowired
+    private AgenceController agenceController;
+
+    @Autowired
+    private ContratController contratController;
+
+    @Autowired
     private ClientController clientController;
 
     @Autowired
@@ -45,7 +51,7 @@ class ValidationTest {
     @BeforeEach
     void setUp() {
         mockMvc = MockMvcBuilders
-                .standaloneSetup(clientController, vehiculeController, paiementController, reservationController)
+                .standaloneSetup(agenceController, contratController, clientController, vehiculeController, paiementController, reservationController)
                 .setControllerAdvice(globalExceptionHandler)
                 .build();
     }
@@ -74,7 +80,7 @@ class ValidationTest {
             {
                 "marque": "Peugeot",
                 "modele": "208",
-                "categorie": "ECONOMIQUE",
+                "categorie": "CITADINE",
                 "tarifJournalier": 100.00,
                 "agenceId": 1
             }
@@ -185,5 +191,38 @@ class ValidationTest {
         Errors errors = new BeanPropertyBindingResult(dtoValide, "reservationRequestDTO");
         reservationRequestValidator.validate(dtoValide, errors);
         assertFalse(errors.hasErrors());
+    }
+
+    @Test
+    @DisplayName("5.6: Créer une agence avec nom vide -> rejeté (400)")
+    void testAgenceNomVide() throws Exception {
+        String json = """
+            {
+                "nom": "",
+                "ville": "Tunis"
+            }
+            """;
+
+        mockMvc.perform(post("/agences")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    @DisplayName("5.6: Créer un contrat avec montant négatif -> rejeté (400)")
+    void testContratMontantNegatif() throws Exception {
+        String json = """
+            {
+                "dateSignature": "2026-12-01",
+                "montantTotal": -100.00,
+                "valide": true
+            }
+            """;
+
+        mockMvc.perform(post("/contrats")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isBadRequest());
     }
 }

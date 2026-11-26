@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,7 +46,7 @@ public class ContratController {
             @ApiResponse(responseCode = "400", description = "Montant négatif ou identifiant déjà fourni")
     })
     @PostMapping
-    public ResponseEntity<ContratDTO> creer(@RequestBody ContratDTO dto) {
+    public ResponseEntity<ContratDTO> creer(@Valid @RequestBody ContratDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(contratService.creer(dto));
     }
@@ -58,7 +59,7 @@ public class ContratController {
     })
     @PutMapping("/{id}")
     public ResponseEntity<ContratDTO> update(@Parameter(description = "Identifiant du contrat") @PathVariable Long id,
-                                             @RequestBody ContratDTO dto) {
+                                             @Valid @RequestBody ContratDTO dto) {
         return ResponseEntity.ok(contratService.update(id, dto));
     }
 

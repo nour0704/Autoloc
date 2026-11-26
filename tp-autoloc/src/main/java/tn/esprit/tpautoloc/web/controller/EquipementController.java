@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,7 +46,7 @@ public class EquipementController {
             @ApiResponse(responseCode = "400", description = "Libellé vide ou identifiant déjà fourni")
     })
     @PostMapping
-    public ResponseEntity<EquipementDTO> creer(@RequestBody EquipementDTO dto) {
+    public ResponseEntity<EquipementDTO> creer(@Valid @RequestBody EquipementDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(equipementService.creer(dto));
     }
@@ -58,7 +59,7 @@ public class EquipementController {
     })
     @PutMapping("/{id}")
     public ResponseEntity<EquipementDTO> update(@Parameter(description = "Identifiant de l'équipement") @PathVariable Long id,
-                                                @RequestBody EquipementDTO dto) {
+                                                @Valid @RequestBody EquipementDTO dto) {
         return ResponseEntity.ok(equipementService.update(id, dto));
     }
 
