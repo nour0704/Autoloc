@@ -10,6 +10,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.validation.Errors;
+import tn.esprit.tpautoloc.exception.GlobalExceptionHandler;
 import tn.esprit.tpautoloc.web.controller.*;
 import tn.esprit.tpautoloc.web.dto.ReservationRequestDTO;
 
