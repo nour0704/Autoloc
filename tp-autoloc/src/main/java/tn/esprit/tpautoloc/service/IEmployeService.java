@@ -33,4 +33,5 @@ public interface IEmployeService {
     List<EmployeDTO> findByNomContaining(String nom);
     List<EmployeDTO> rechercherParAgenceEtRole(Long agenceId, RoleEmploye role);
     List<EmployeRoleStatsDTO> statistiquesParRole();
+    List<EmployeDTO> findByAgenceNom(String nomAgence);
 }

@@ -1,10 +1,12 @@
 package tn.esprit.tpautoloc.service;
 
 import org.springframework.data.domain.Pageable;
+import tn.esprit.tpautoloc.domain.enums.StatutReservation;
 import tn.esprit.tpautoloc.web.dto.ReservationRequestDTO;
 import tn.esprit.tpautoloc.web.dto.ReservationResponseDTO;
 import tn.esprit.tpautoloc.web.dto.TopClientDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservationService {
@@ -29,4 +31,11 @@ public interface IReservationService {
     boolean existsById(Long id);
 
     List<TopClientDTO> topClients(Pageable pageable);
+
+    List<ReservationResponseDTO> findByClientId(Long clientId);
+    List<ReservationResponseDTO> findByStatut(StatutReservation statut);
+    List<ReservationResponseDTO> findByDateDebutBetween(LocalDate debut, LocalDate fin);
+    List<ReservationResponseDTO> findByDateFinAfter(LocalDate date);
+    List<ReservationResponseDTO> findByStatutAndAgenceId(StatutReservation statut, Long agenceId);
+    boolean existsByVehiculeIdAndStatut(Long vehiculeId, StatutReservation statut);
 }

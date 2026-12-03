@@ -86,4 +86,16 @@ public class AgenceController {
     public ResponseEntity<List<AgenceStatsDTO>> statistiquesAgences() {
         return ResponseEntity.ok(agenceService.statistiquesAgences());
     }
+
+    @Operation(summary = "Rechercher une agence par ville (Query Method)")
+    @GetMapping("/ville")
+    public ResponseEntity<AgenceDTO> findByVille(@RequestParam String ville) {
+        return ResponseEntity.ok(agenceService.findByVille(ville));
+    }
+
+    @Operation(summary = "Rechercher une agence par nom contenant (Query Method)")
+    @GetMapping("/nom")
+    public ResponseEntity<AgenceDTO> findByNomContaining(@RequestParam String nom) {
+        return ResponseEntity.ok(agenceService.findByNomContaining(nom));
+    }
 }

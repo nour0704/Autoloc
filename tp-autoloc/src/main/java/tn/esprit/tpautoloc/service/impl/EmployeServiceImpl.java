@@ -139,4 +139,12 @@ public class EmployeServiceImpl implements IEmployeService {
     public List<EmployeRoleStatsDTO> statistiquesParRole() {
         return employeRepository.statistiquesParRole();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeDTO> findByAgenceNom(String nomAgence) {
+        return employeRepository.findByAgenceNom(nomAgence).stream()
+                .map(employeMapper::toDto)
+                .toList();
+    }
 }

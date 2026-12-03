@@ -20,6 +20,7 @@ import tn.esprit.tpautoloc.web.dto.ReservationResponseDTO;
 import tn.esprit.tpautoloc.web.dto.TopClientDTO;
 import tn.esprit.tpautoloc.web.mapper.ReservationMapper;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -129,5 +130,51 @@ public class ReservationServiceImpl implements IReservationService {
     @Transactional(readOnly = true)
     public List<TopClientDTO> topClients(Pageable pageable) {
         return reservationRepository.topClients(pageable);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDTO> findByClientId(Long clientId) {
+        return reservationRepository.findByClientIdClient(clientId).stream()
+                .map(reservationMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDTO> findByStatut(StatutReservation statut) {
+        return reservationRepository.findByStatut(statut).stream()
+                .map(reservationMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDTO> findByDateDebutBetween(LocalDate debut, LocalDate fin) {
+        return reservationRepository.findByDateDebutBetween(debut, fin).stream()
+                .map(reservationMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDTO> findByDateFinAfter(LocalDate date) {
+        return reservationRepository.findByDateFinAfter(date).stream()
+                .map(reservationMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDTO> findByStatutAndAgenceId(StatutReservation statut, Long agenceId) {
+        return reservationRepository.findByStatutAndVehiculeAgenceIdAgence(statut, agenceId).stream()
+                .map(reservationMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean existsByVehiculeIdAndStatut(Long vehiculeId, StatutReservation statut) {
+        return reservationRepository.existsByVehicule_IdVehiculeAndStatut(vehiculeId, statut);
     }
 }

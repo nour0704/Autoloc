@@ -12,7 +12,7 @@ import java.util.List;
 
 public interface IReservationRepository extends JpaRepository<Reservation, Long> {
 
-    // --- Partie I : Exercice 3 (Query Methods) ---
+
     List<Reservation> findByClientIdClient(Long idClient);
 
     List<Reservation> findByVehicule_IdVehiculeAndStatutNot(Long vehiculeId, StatutReservation statut);

@@ -8,10 +8,12 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.tpautoloc.domain.enums.StatutReservation;
 import tn.esprit.tpautoloc.service.IContratService;
 import tn.esprit.tpautoloc.service.IReservationService;
 import tn.esprit.tpautoloc.web.dto.ChiffreAffaireAgenceDTO;
@@ -20,6 +22,7 @@ import tn.esprit.tpautoloc.web.dto.ReservationResponseDTO;
 import tn.esprit.tpautoloc.web.dto.TopClientDTO;
 import tn.esprit.tpautoloc.web.validator.ReservationRequestValidator;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -113,5 +116,48 @@ public class ReservationController {
     @GetMapping({"/chiffre-affaires-agences", "/chiffre-affaires/agences"})
     public ResponseEntity<List<ChiffreAffaireAgenceDTO>> chiffreAffaireParAgence() {
         return ResponseEntity.ok(contratService.chiffreAffaireParAgence());
+    }
+
+    @Operation(summary = "Réservations d'un client (Query Method)")
+    @GetMapping("/client/{clientId}")
+    public ResponseEntity<List<ReservationResponseDTO>> findByClientId(@PathVariable Long clientId) {
+        return ResponseEntity.ok(reservationService.findByClientId(clientId));
+    }
+
+    @Operation(summary = "Réservations par statut (Query Method)")
+    @GetMapping("/statut")
+    public ResponseEntity<List<ReservationResponseDTO>> findByStatut(@RequestParam StatutReservation statut) {
+        return ResponseEntity.ok(reservationService.findByStatut(statut));
+    }
+
+    @Operation(summary = "Réservations dont la date de début est dans un intervalle (Query Method)")
+    @GetMapping("/periode")
+    public ResponseEntity<List<ReservationResponseDTO>> findByDateDebutBetween(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return ResponseEntity.ok(reservationService.findByDateDebutBetween(debut, fin));
+    }
+
+    @Operation(summary = "Réservations se terminant après une date (Query Method)")
+    @GetMapping("/apres-date")
+    public ResponseEntity<List<ReservationResponseDTO>> findByDateFinAfter(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return ResponseEntity.ok(reservationService.findByDateFinAfter(date));
+    }
+
+    @Operation(summary = "Réservations par statut et agence (Query Method)")
+    @GetMapping("/agence/{agenceId}/statut/{statut}")
+    public ResponseEntity<List<ReservationResponseDTO>> findByStatutAndAgenceId(
+            @PathVariable Long agenceId,
+            @PathVariable StatutReservation statut) {
+        return ResponseEntity.ok(reservationService.findByStatutAndAgenceId(statut, agenceId));
+    }
+
+    @Operation(summary = "Vérifier si un véhicule a une réservation pour un statut (Query Method)")
+    @GetMapping("/vehicule/{vehiculeId}/exists-statut")
+    public ResponseEntity<Boolean> existsByVehiculeIdAndStatut(
+            @PathVariable Long vehiculeId,
+            @RequestParam StatutReservation statut) {
+        return ResponseEntity.ok(reservationService.existsByVehiculeIdAndStatut(vehiculeId, statut));
     }
 }

@@ -98,4 +98,20 @@ public class AgenceServiceImpl implements IAgenceService {
     public List<AgenceStatsDTO> statistiquesAgences() {
         return agenceRepository.statistiquesAgences();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public AgenceDTO findByVille(String ville) {
+        return agenceRepository.findByVille(ville)
+                .map(agenceMapper::toDto)
+                .orElseThrow(() -> new ResourceNotFoundException("Agence introuvable dans la ville : " + ville));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public AgenceDTO findByNomContaining(String nom) {
+        return agenceRepository.findByNomContaining(nom)
+                .map(agenceMapper::toDto)
+                .orElseThrow(() -> new ResourceNotFoundException("Agence introuvable contenant : " + nom));
+    }
 }

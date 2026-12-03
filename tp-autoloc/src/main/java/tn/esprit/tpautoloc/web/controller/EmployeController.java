@@ -118,4 +118,10 @@ public class EmployeController {
     public ResponseEntity<List<EmployeRoleStatsDTO>> statistiquesParRole() {
         return ResponseEntity.ok(employeService.statistiquesParRole());
     }
+
+    @Operation(summary = "Rechercher des employés par nom d'agence (Query Method)")
+    @GetMapping("/agence-nom")
+    public ResponseEntity<List<EmployeDTO>> findByAgenceNom(@RequestParam String nomAgence) {
+        return ResponseEntity.ok(employeService.findByAgenceNom(nomAgence));
+    }
 }

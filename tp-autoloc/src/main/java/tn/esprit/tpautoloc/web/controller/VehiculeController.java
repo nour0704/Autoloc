@@ -19,6 +19,7 @@ import tn.esprit.tpautoloc.service.IVehiculeService;
 import tn.esprit.tpautoloc.web.dto.VehiculeDTO;
 import tn.esprit.tpautoloc.web.dto.VehiculeStatutStatsDTO;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -147,5 +148,45 @@ public class VehiculeController {
     @GetMapping("/stats/par-statut")
     public ResponseEntity<List<VehiculeStatutStatsDTO>> statistiquesParStatut() {
         return ResponseEntity.ok(vehiculeService.statistiquesParStatut());
+    }
+
+    @Operation(summary = "Véhicules par statut et agence (Query Method)")
+    @GetMapping("/agence/{agenceId}/statut/{statut}")
+    public ResponseEntity<List<VehiculeDTO>> findByStatutAndAgence(
+            @PathVariable Long agenceId,
+            @PathVariable StatutVehicule statut) {
+        return ResponseEntity.ok(vehiculeService.findByStatutAndAgenceId(statut, agenceId));
+    }
+
+    @Operation(summary = "Vérifier le statut d'un véhicule (Query Method)")
+    @GetMapping("/{id}/exists-statut")
+    public ResponseEntity<Boolean> existsByIdAndStatut(
+            @PathVariable Long id,
+            @RequestParam StatutVehicule statut) {
+        return ResponseEntity.ok(vehiculeService.existsByIdAndStatut(id, statut));
+    }
+
+    @Operation(summary = "Compter les véhicules par statut (Query Method)")
+    @GetMapping("/count-statut")
+    public ResponseEntity<Long> countByStatut(@RequestParam StatutVehicule statut) {
+        return ResponseEntity.ok(vehiculeService.countByStatut(statut));
+    }
+
+    @Operation(summary = "Véhicules dont le tarif est inférieur à une valeur (Query Method)")
+    @GetMapping("/tarif-max")
+    public ResponseEntity<List<VehiculeDTO>> findByTarifLessThan(@RequestParam BigDecimal tarif) {
+        return ResponseEntity.ok(vehiculeService.findByTarifLessThan(tarif));
+    }
+
+    @Operation(summary = "Véhicules dont le tarif est supérieur à une valeur (Query Method)")
+    @GetMapping("/tarif-min")
+    public ResponseEntity<List<VehiculeDTO>> findByTarifGreaterThan(@RequestParam BigDecimal tarif) {
+        return ResponseEntity.ok(vehiculeService.findByTarifGreaterThan(tarif));
+    }
+
+    @Operation(summary = "Trier les véhicules par tarif journalier croissant (Query Method)")
+    @GetMapping("/tries-tarif")
+    public ResponseEntity<List<VehiculeDTO>> findAllOrderByTarifAsc() {
+        return ResponseEntity.ok(vehiculeService.findAllOrderByTarifAsc());
     }
 }

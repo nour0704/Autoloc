@@ -3,6 +3,7 @@ package tn.esprit.tpautoloc.service;
 import tn.esprit.tpautoloc.web.dto.ChiffreAffaireAgenceDTO;
 import tn.esprit.tpautoloc.web.dto.ContratDTO;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -29,5 +30,6 @@ public interface IContratService {
 
     List<ChiffreAffaireAgenceDTO> chiffreAffaireParAgence();
     List<ContratDTO> findByValide(boolean valide);
+    List<ContratDTO> findByMontantTotalGreaterThan(BigDecimal montant);
     List<ContratDTO> trouverContratsAEcheanceProche(LocalDate aujourdhui, LocalDate dateLimite);
 }

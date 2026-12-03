@@ -14,6 +14,7 @@ import tn.esprit.tpautoloc.service.IContratService;
 import tn.esprit.tpautoloc.web.dto.ChiffreAffaireAgenceDTO;
 import tn.esprit.tpautoloc.web.dto.ContratDTO;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -93,5 +94,11 @@ public class ContratController {
     @GetMapping("/stats/chiffre-affaires-agences")
     public ResponseEntity<List<ChiffreAffaireAgenceDTO>> chiffreAffaireParAgence() {
         return ResponseEntity.ok(contratService.chiffreAffaireParAgence());
+    }
+
+    @Operation(summary = "Contrats dont le montant est supérieur à une valeur (Query Method)")
+    @GetMapping("/montant-min")
+    public ResponseEntity<List<ContratDTO>> findByMontantTotalGreaterThan(@RequestParam BigDecimal montant) {
+        return ResponseEntity.ok(contratService.findByMontantTotalGreaterThan(montant));
     }
 }

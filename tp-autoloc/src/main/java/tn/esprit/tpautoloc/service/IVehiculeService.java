@@ -7,6 +7,7 @@ import tn.esprit.tpautoloc.domain.enums.StatutVehicule;
 import tn.esprit.tpautoloc.web.dto.VehiculeDTO;
 import tn.esprit.tpautoloc.web.dto.VehiculeStatutStatsDTO;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -40,4 +41,11 @@ public interface IVehiculeService {
     List<VehiculeDTO> rechercherVehiculesDisponibles(String ville, CategorieVehicule categorie, LocalDate dateDebut, LocalDate dateFin);
     List<VehiculeDTO> trouverVehiculesAReleaser(LocalDate aujourdhui);
     List<VehiculeStatutStatsDTO> statistiquesParStatut();
+
+    List<VehiculeDTO> findByStatutAndAgenceId(StatutVehicule statut, Long agenceId);
+    boolean existsByIdAndStatut(Long vehiculeId, StatutVehicule statut);
+    long countByStatut(StatutVehicule statut);
+    List<VehiculeDTO> findByTarifLessThan(BigDecimal tarif);
+    List<VehiculeDTO> findByTarifGreaterThan(BigDecimal tarif);
+    List<VehiculeDTO> findAllOrderByTarifAsc();
 }

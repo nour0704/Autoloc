@@ -28,4 +28,6 @@ public interface IAgenceService {
 
     List<AgenceDTO> rechercherParMotCle(String keyword);
     List<AgenceStatsDTO> statistiquesAgences();
+    AgenceDTO findByVille(String ville);
+    AgenceDTO findByNomContaining(String nom);
 }

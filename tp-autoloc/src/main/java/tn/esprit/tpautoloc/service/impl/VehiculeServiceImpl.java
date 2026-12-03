@@ -170,4 +170,48 @@ public class VehiculeServiceImpl implements IVehiculeService {
     public List<VehiculeStatutStatsDTO> statistiquesParStatut() {
         return vehiculeRepository.statistiquesParStatut();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> findByStatutAndAgenceId(StatutVehicule statut, Long agenceId) {
+        return vehiculeRepository.findByStatutAndAgence_IdAgence(statut, agenceId).stream()
+                .map(vehiculeMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean existsByIdAndStatut(Long vehiculeId, StatutVehicule statut) {
+        return vehiculeRepository.existsByIdVehiculeAndStatut(vehiculeId, statut);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public long countByStatut(StatutVehicule statut) {
+        return vehiculeRepository.countByStatut(statut);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> findByTarifLessThan(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierLessThan(tarif).stream()
+                .map(vehiculeMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> findByTarifGreaterThan(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif).stream()
+                .map(vehiculeMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> findAllOrderByTarifAsc() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierAsc().stream()
+                .map(vehiculeMapper::toDto)
+                .toList();
+    }
 }

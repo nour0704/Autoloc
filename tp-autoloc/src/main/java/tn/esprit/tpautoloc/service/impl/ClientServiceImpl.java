@@ -103,4 +103,26 @@ public class ClientServiceImpl implements IClientService {
                 .map(clientMapper::toDto)
                 .toList();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ClientDTO findByNumPermis(String numPermis) {
+        return clientRepository.findByNumPermis(numPermis)
+                .map(clientMapper::toDto)
+                .orElseThrow(() -> new ResourceNotFoundException("Client introuvable avec le permis : " + numPermis));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ClientDTO> findByNomContaining(String nom) {
+        return clientRepository.findByNomContaining(nom).stream()
+                .map(clientMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean existsByEmail(String email) {
+        return clientRepository.existsByEmail(email);
+    }
 }

@@ -102,6 +102,14 @@ public class ContratServiceImpl implements IContratService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<ContratDTO> findByMontantTotalGreaterThan(BigDecimal montant) {
+        return contratRepository.findByMontantTotalGreaterThan(montant).stream()
+                .map(contratMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<ContratDTO> trouverContratsAEcheanceProche(LocalDate aujourdhui, LocalDate dateLimite) {
         return contratRepository.trouverContratsAEcheanceProche(aujourdhui, dateLimite).stream()
                 .map(contratMapper::toDto)

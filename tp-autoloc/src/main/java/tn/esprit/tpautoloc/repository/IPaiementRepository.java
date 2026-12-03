@@ -12,12 +12,12 @@ import java.util.List;
 
 public interface IPaiementRepository extends JpaRepository<Paiement, Long> {
 
-    // --- Partie I : Exercice 6 (Query Methods) ---
+
     List<Paiement> findByContrat_IdContrat(Long contratId);
 
     List<Paiement> findByDatePaiementBetween(LocalDate debut, LocalDate fin);
 
-    // --- Partie II : JPQL & Statistiques DTO ---
+
     @Query("SELECT COALESCE(SUM(p.montant), 0) FROM Paiement p WHERE p.contrat.idContrat = :contratId")
     BigDecimal calculerTotalParContrat(@Param("contratId") Long contratId);
 

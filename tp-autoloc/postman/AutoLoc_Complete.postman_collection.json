@@ -2137,6 +2137,80 @@
           }
         },
         {
+          "name": "Agences - Par ville (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agences/ville?ville=Tunis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agences",
+                "ville"
+              ],
+              "query": [
+                {
+                  "key": "ville",
+                  "value": "Tunis"
+                }
+              ]
+            },
+            "description": "Query Method `findByVille`.\n- **Attendu** : `200 OK` (ou `404` si aucune agence)."
+          }
+        },
+        {
+          "name": "Agences - Par nom contenant (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agences/nom?nom=Lac",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agences",
+                "nom"
+              ],
+              "query": [
+                {
+                  "key": "nom",
+                  "value": "Lac"
+                }
+              ]
+            },
+            "description": "Query Method `findByNomContaining`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
           "name": "Véhicules - Par ville d'agence (Query Method)",
           "event": [
             {
@@ -2372,6 +2446,220 @@
           }
         },
         {
+          "name": "Véhicules - Par statut et agence (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/agence/{{agenceId}}/statut/DISPONIBLE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "agence",
+                "{{agenceId}}",
+                "statut",
+                "DISPONIBLE"
+              ]
+            },
+            "description": "Query Method `findByStatutAndAgence_IdAgence`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
+          "name": "Véhicules - Vérifier statut d'un véhicule (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/{{vehiculeId}}/exists-statut?statut=DISPONIBLE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "{{vehiculeId}}",
+                "exists-statut"
+              ],
+              "query": [
+                {
+                  "key": "statut",
+                  "value": "DISPONIBLE"
+                }
+              ]
+            },
+            "description": "Query Method `existsByIdVehiculeAndStatut`.\n- **Attendu** : `200 OK` (`true` ou `false`)."
+          }
+        },
+        {
+          "name": "Véhicules - Compter par statut (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/count-statut?statut=DISPONIBLE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "count-statut"
+              ],
+              "query": [
+                {
+                  "key": "statut",
+                  "value": "DISPONIBLE"
+                }
+              ]
+            },
+            "description": "Query Method `countByStatut`.\n- **Attendu** : `200 OK` (entier)."
+          }
+        },
+        {
+          "name": "Véhicules - Tarif inférieur à (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/tarif-max?tarif=150",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "tarif-max"
+              ],
+              "query": [
+                {
+                  "key": "tarif",
+                  "value": "150"
+                }
+              ]
+            },
+            "description": "Query Method `findByTarifJournalierLessThan`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
+          "name": "Véhicules - Tarif supérieur à (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/tarif-min?tarif=100",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "tarif-min"
+              ],
+              "query": [
+                {
+                  "key": "tarif",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": "Query Method `findByTarifJournalierGreaterThan`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
+          "name": "Véhicules - Triés par tarif croissant (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/tries-tarif",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "tries-tarif"
+              ]
+            },
+            "description": "Query Method `findAllByOrderByTarifJournalierAsc`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
           "name": "Clients - Recherche mot-clé (JPQL)",
           "event": [
             {
@@ -2443,6 +2731,117 @@
               ]
             },
             "description": "Query Method `findByEmail`.\n- **Attendu** : `200 OK` (ou `404` si email inconnu)."
+          }
+        },
+        {
+          "name": "Clients - Recherche par permis (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clients/permis?numPermis=B1234567",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clients",
+                "permis"
+              ],
+              "query": [
+                {
+                  "key": "numPermis",
+                  "value": "B1234567"
+                }
+              ]
+            },
+            "description": "Query Method `findByNumPermis`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
+          "name": "Clients - Par nom contenant (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clients/nom?nom=Trabelsi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clients",
+                "nom"
+              ],
+              "query": [
+                {
+                  "key": "nom",
+                  "value": "Trabelsi"
+                }
+              ]
+            },
+            "description": "Query Method `findByNomContaining`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
+          "name": "Clients - Existe par email (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clients/exists-email?email=amine.trabelsi@email.com",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clients",
+                "exists-email"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "amine.trabelsi@email.com"
+                }
+              ]
+            },
+            "description": "Query Method `existsByEmail`.\n- **Attendu** : `200 OK` (`true` ou `false`)."
           }
         },
         {
@@ -2549,6 +2948,43 @@
           }
         },
         {
+          "name": "Employés - Par nom d'agence (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/employes/agence-nom?nomAgence=Agence Lac 2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "employes",
+                "agence-nom"
+              ],
+              "query": [
+                {
+                  "key": "nomAgence",
+                  "value": "Agence Lac 2"
+                }
+              ]
+            },
+            "description": "Query Method `findByAgenceNom`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
           "name": "Réservations - Top 5 Clients (JPQL)",
           "event": [
             {
@@ -2583,6 +3019,226 @@
               ]
             },
             "description": "JPQL `GROUP BY client ORDER BY COUNT(r) DESC` vers `TopClientDTO`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
+          "name": "Réservations - Par client (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservations/client/{{clientId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservations",
+                "client",
+                "{{clientId}}"
+              ]
+            },
+            "description": "Query Method `findByClientIdClient`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
+          "name": "Réservations - Par statut (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservations/statut?statut=CONFIRMEE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservations",
+                "statut"
+              ],
+              "query": [
+                {
+                  "key": "statut",
+                  "value": "CONFIRMEE"
+                }
+              ]
+            },
+            "description": "Query Method `findByStatut`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
+          "name": "Réservations - Date début entre (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservations/periode?debut=2026-01-01&fin=2026-12-31",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservations",
+                "periode"
+              ],
+              "query": [
+                {
+                  "key": "debut",
+                  "value": "2026-01-01"
+                },
+                {
+                  "key": "fin",
+                  "value": "2026-12-31"
+                }
+              ]
+            },
+            "description": "Query Method `findByDateDebutBetween`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
+          "name": "Réservations - Date fin après (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservations/apres-date?date=2026-01-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservations",
+                "apres-date"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-01-01"
+                }
+              ]
+            },
+            "description": "Query Method `findByDateFinAfter`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
+          "name": "Réservations - Par statut et agence (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservations/agence/{{agenceId}}/statut/CONFIRMEE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservations",
+                "agence",
+                "{{agenceId}}",
+                "statut",
+                "CONFIRMEE"
+              ]
+            },
+            "description": "Query Method `findByStatutAndVehiculeAgenceIdAgence`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
+          "name": "Réservations - Existe pour véhicule et statut (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservations/vehicule/{{vehiculeId}}/exists-statut?statut=CONFIRMEE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservations",
+                "vehicule",
+                "{{vehiculeId}}",
+                "exists-statut"
+              ],
+              "query": [
+                {
+                  "key": "statut",
+                  "value": "CONFIRMEE"
+                }
+              ]
+            },
+            "description": "Query Method `existsByVehicule_IdVehiculeAndStatut`.\n- **Attendu** : `200 OK` (`true` ou `false`)."
           }
         },
         {
@@ -2689,6 +3345,43 @@
               ]
             },
             "description": "Agrégation `SUM(c.montantTotal)` sur contrats valides par agence vers `ChiffreAffaireAgenceDTO`.\n- **Attendu** : `200 OK`."
+          }
+        },
+        {
+          "name": "Contrats - Montant supérieur à (Query Method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/contrats/montant-min?montant=100",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "contrats",
+                "montant-min"
+              ],
+              "query": [
+                {
+                  "key": "montant",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": "Query Method `findByMontantTotalGreaterThan`.\n- **Attendu** : `200 OK`."
           }
         },
         {

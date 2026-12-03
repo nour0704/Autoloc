@@ -85,4 +85,22 @@ public class ClientController {
     public ResponseEntity<List<ClientDTO>> rechercherClients(@RequestParam String keyword) {
         return ResponseEntity.ok(clientService.rechercherClients(keyword));
     }
+
+    @Operation(summary = "Rechercher un client par numéro de permis (Query Method)")
+    @GetMapping("/permis")
+    public ResponseEntity<ClientDTO> findByNumPermis(@RequestParam String numPermis) {
+        return ResponseEntity.ok(clientService.findByNumPermis(numPermis));
+    }
+
+    @Operation(summary = "Rechercher des clients par nom contenant (Query Method)")
+    @GetMapping("/nom")
+    public ResponseEntity<List<ClientDTO>> findByNomContaining(@RequestParam String nom) {
+        return ResponseEntity.ok(clientService.findByNomContaining(nom));
+    }
+
+    @Operation(summary = "Vérifier l'existence d'un client par email (Query Method)")
+    @GetMapping("/exists-email")
+    public ResponseEntity<Boolean> existsByEmail(@RequestParam String email) {
+        return ResponseEntity.ok(clientService.existsByEmail(email));
+    }
 }

@@ -27,4 +27,8 @@ public interface IClientService {
 
     ClientDTO findByEmail(String email);
     List<ClientDTO> rechercherClients(String keyword);
+
+    ClientDTO findByNumPermis(String numPermis);
+    List<ClientDTO> findByNomContaining(String nom);
+    boolean existsByEmail(String email);
 }
