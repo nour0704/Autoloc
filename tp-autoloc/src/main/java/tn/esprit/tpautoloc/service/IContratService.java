@@ -1,5 +1,6 @@
 package tn.esprit.tpautoloc.service;
 
+import tn.esprit.tpautoloc.web.dto.ChiffreAffaireAgenceDTO;
 import tn.esprit.tpautoloc.web.dto.ContratDTO;
 
 import java.util.List;
@@ -24,4 +25,6 @@ public interface IContratService {
     void deleteById(Long id);
     long count();
     boolean existsById(Long id);
+
+    List<ChiffreAffaireAgenceDTO> chiffreAffaireParAgence();
 }

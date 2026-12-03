@@ -1,7 +1,9 @@
 package tn.esprit.tpautoloc.service;
 
+import org.springframework.data.domain.Pageable;
 import tn.esprit.tpautoloc.web.dto.ReservationRequestDTO;
 import tn.esprit.tpautoloc.web.dto.ReservationResponseDTO;
+import tn.esprit.tpautoloc.web.dto.TopClientDTO;
 
 import java.util.List;
 
@@ -25,4 +27,6 @@ public interface IReservationService {
     void deleteById(Long id);
     long count();
     boolean existsById(Long id);
+
+    List<TopClientDTO> topClients(Pageable pageable);
 }

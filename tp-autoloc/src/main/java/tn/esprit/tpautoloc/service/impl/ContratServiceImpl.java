@@ -7,6 +7,7 @@ import tn.esprit.tpautoloc.domain.Contrat;
 import tn.esprit.tpautoloc.exception.ResourceNotFoundException;
 import tn.esprit.tpautoloc.repository.IContratRepository;
 import tn.esprit.tpautoloc.service.IContratService;
+import tn.esprit.tpautoloc.web.dto.ChiffreAffaireAgenceDTO;
 import tn.esprit.tpautoloc.web.dto.ContratDTO;
 import tn.esprit.tpautoloc.web.mapper.ContratMapper;
 
@@ -82,5 +83,11 @@ public class ContratServiceImpl implements IContratService {
     @Transactional(readOnly = true)
     public boolean existsById(Long id) {
         return contratRepository.existsById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ChiffreAffaireAgenceDTO> chiffreAffaireParAgence() {
+        return contratRepository.chiffreAffaireParAgence();
     }
 }

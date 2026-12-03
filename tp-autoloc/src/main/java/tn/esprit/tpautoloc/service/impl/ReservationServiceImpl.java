@@ -2,6 +2,7 @@ package tn.esprit.tpautoloc.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.tpautoloc.domain.Client;
@@ -16,6 +17,7 @@ import tn.esprit.tpautoloc.service.IReservationService;
 import tn.esprit.tpautoloc.service.observer.ReservationSubject;
 import tn.esprit.tpautoloc.web.dto.ReservationRequestDTO;
 import tn.esprit.tpautoloc.web.dto.ReservationResponseDTO;
+import tn.esprit.tpautoloc.web.dto.TopClientDTO;
 import tn.esprit.tpautoloc.web.mapper.ReservationMapper;
 
 import java.util.List;
@@ -121,5 +123,11 @@ public class ReservationServiceImpl implements IReservationService {
     @Transactional(readOnly = true)
     public boolean existsById(Long id) {
         return reservationRepository.existsById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<TopClientDTO> topClients(Pageable pageable) {
+        return reservationRepository.topClients(pageable);
     }
 }

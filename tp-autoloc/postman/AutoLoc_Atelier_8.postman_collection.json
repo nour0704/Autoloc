@@ -1,0 +1,114 @@
+{
+	"info": {
+		"_postman_id": "a8c9d1e2-atelier-8-autoloc",
+		"name": "AutoLoc - Atelier 8 (Query Methods & JPQL)",
+		"description": "Collection Postman pour tester les endpoints de l'Atelier 8 :\n- Partie I : Query Methods (ville, recherche multi-critères, statut paginé)\n- Partie II : JPQL & Agrégations DTO (véhicules disponibles sur période, top clients, chiffre d'affaires par agence)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Partie I - Query Methods",
+			"item": [
+				{
+					"name": "GET Véhicules par ville",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/ville?ville=Tunis",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "ville"],
+							"query": [
+								{"key": "ville", "value": "Tunis"}
+							]
+						}
+					}
+				},
+				{
+					"name": "GET Véhicules par ville et catégorie",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/recherche?ville=Tunis&categorie=BERLINE",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "recherche"],
+							"query": [
+								{"key": "ville", "value": "Tunis"},
+								{"key": "categorie", "value": "BERLINE"}
+							]
+						}
+					}
+				},
+				{
+					"name": "GET Véhicules par statut (paginé)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/statut?statut=DISPONIBLE&page=0&size=5",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "statut"],
+							"query": [
+								{"key": "statut", "value": "DISPONIBLE"},
+								{"key": "page", "value": "0"},
+								{"key": "size", "value": "5"}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Partie II - JPQL & Statistiques DTO",
+			"item": [
+				{
+					"name": "GET Véhicules disponibles (JPQL période)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/disponibles?ville=Tunis&categorie=CITADINE&dateDebut=2026-12-01&dateFin=2026-12-05",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "disponibles"],
+							"query": [
+								{"key": "ville", "value": "Tunis"},
+								{"key": "categorie", "value": "CITADINE"},
+								{"key": "dateDebut", "value": "2026-12-01"},
+								{"key": "dateFin", "value": "2026-12-05"}
+							]
+						}
+					}
+				},
+				{
+					"name": "GET Top 5 Clients (JPQL + TopClientDTO)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/reservations/top-clients?limit=5",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservations", "top-clients"],
+							"query": [
+								{"key": "limit", "value": "5"}
+							]
+						}
+					}
+				},
+				{
+					"name": "GET Chiffre d'affaires par agence (JPQL + ChiffreAffaireAgenceDTO)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/reservations/chiffre-affaires-agences",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservations", "chiffre-affaires-agences"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081/api",
+			"type": "string"
+		}
+	]
+}

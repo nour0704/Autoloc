@@ -7,13 +7,17 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.tpautoloc.service.IContratService;
 import tn.esprit.tpautoloc.service.IReservationService;
+import tn.esprit.tpautoloc.web.dto.ChiffreAffaireAgenceDTO;
 import tn.esprit.tpautoloc.web.dto.ReservationRequestDTO;
 import tn.esprit.tpautoloc.web.dto.ReservationResponseDTO;
+import tn.esprit.tpautoloc.web.dto.TopClientDTO;
 import tn.esprit.tpautoloc.web.validator.ReservationRequestValidator;
 
 import java.util.List;
@@ -25,6 +29,7 @@ import java.util.List;
 public class ReservationController {
 
     private final IReservationService reservationService;
+    private final IContratService contratService;
     private final ReservationRequestValidator reservationRequestValidator;
 
     @Operation(summary = "Lister toutes les réservations")
@@ -96,5 +101,17 @@ public class ReservationController {
     public ResponseEntity<Void> deleteById(@Parameter(description = "Identifiant de la réservation") @PathVariable Long id) {
         reservationService.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Top clients par nombre de réservations (JPQL)")
+    @GetMapping("/top-clients")
+    public ResponseEntity<List<TopClientDTO>> topClients(@RequestParam(defaultValue = "5") int limit) {
+        return ResponseEntity.ok(reservationService.topClients(PageRequest.of(0, limit)));
+    }
+
+    @Operation(summary = "Chiffre d'affaires par agence (JPQL)")
+    @GetMapping({"/chiffre-affaires-agences", "/chiffre-affaires/agences"})
+    public ResponseEntity<List<ChiffreAffaireAgenceDTO>> chiffreAffaireParAgence() {
+        return ResponseEntity.ok(contratService.chiffreAffaireParAgence());
     }
 }
