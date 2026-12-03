@@ -1,0 +1,902 @@
+{
+	"info": {
+		"_postman_id": "autoloc-complete-collection-v1",
+		"name": "AutoLoc - Collection Complète (Ateliers 5, 6, 7 & 8)",
+		"description": "Collection Postman complète et organisée par module pour AutoLoc :\n- CRUD complet sur toutes les entités (DTOs)\n- Affectation & Désaffectation Véhicule/Employé (Atelier 7)\n- Bean Validation & Validateur personnalisé ReservationRequestValidator (Atelier 7)\n- Query Methods & JPQL + Projections DTO (Atelier 8)\n- Gestion d'erreurs 400 / 404",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "01. Agences (CRUD & Validation)",
+			"item": [
+				{
+					"name": "GET - Lister toutes les agences",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/agences",
+							"host": ["{{baseUrl}}"],
+							"path": ["agences"]
+						}
+					}
+				},
+				{
+					"name": "GET - Consulter une agence par ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/agences/{{agenceId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["agences", "{{agenceId}}"]
+						}
+					}
+				},
+				{
+					"name": "POST - Créer une agence (201)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var json = pm.response.json();",
+									"    if (json.id) pm.collectionVariables.set('agenceId', json.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Agence Lac 2\",\n    \"ville\": \"Tunis\",\n    \"adresse\": \"Les Berges du Lac 2\",\n    \"telephone\": \"+216 71 000 111\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/agences",
+							"host": ["{{baseUrl}}"],
+							"path": ["agences"]
+						}
+					}
+				},
+				{
+					"name": "PUT - Modifier une agence",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Agence Lac 2 Modifiée\",\n    \"ville\": \"Tunis\",\n    \"adresse\": \"Avenue Principale\",\n    \"telephone\": \"+216 71 000 222\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/agences/{{agenceId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["agences", "{{agenceId}}"]
+						}
+					}
+				},
+				{
+					"name": "POST - [Validation 400] Agence nom vide",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"\",\n    \"ville\": \"Tunis\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/agences",
+							"host": ["{{baseUrl}}"],
+							"path": ["agences"]
+						}
+					}
+				},
+				{
+					"name": "DELETE - Supprimer une agence",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/agences/{{agenceId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["agences", "{{agenceId}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "02. Véhicules (CRUD, Affectation & Recherches)",
+			"item": [
+				{
+					"name": "GET - Lister tous les véhicules",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules"]
+						}
+					}
+				},
+				{
+					"name": "GET - Consulter un véhicule par ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/{{vehiculeId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "{{vehiculeId}}"]
+						}
+					}
+				},
+				{
+					"name": "POST - Créer un véhicule (201)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var json = pm.response.json();",
+									"    if (json.id) pm.collectionVariables.set('vehiculeId', json.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"immatriculation\": \"250-TN-8888\",\n    \"marque\": \"BMW\",\n    \"modele\": \"320i\",\n    \"categorie\": \"BERLINE\",\n    \"tarifJournalier\": 180.00,\n    \"statut\": \"DISPONIBLE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/vehicules",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules"]
+						}
+					}
+				},
+				{
+					"name": "PUT - Modifier un véhicule",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"immatriculation\": \"250-TN-8888\",\n    \"marque\": \"BMW\",\n    \"modele\": \"320d\",\n    \"categorie\": \"BERLINE\",\n    \"tarifJournalier\": 195.00,\n    \"statut\": \"DISPONIBLE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/{{vehiculeId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "{{vehiculeId}}"]
+						}
+					}
+				},
+				{
+					"name": "PUT - [Atelier 7] Affecter véhicule à agence",
+					"request": {
+						"method": "PUT",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/{{vehiculeId}}/affecter-agence/{{agenceId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "{{vehiculeId}}", "affecter-agence", "{{agenceId}}"]
+						}
+					}
+				},
+				{
+					"name": "PUT - [Atelier 7] Désaffecter véhicule de son agence",
+					"request": {
+						"method": "PUT",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/{{vehiculeId}}/desaffecter-agence",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "{{vehiculeId}}", "desaffecter-agence"]
+						}
+					}
+				},
+				{
+					"name": "GET - [Atelier 8] Véhicules par ville (Query Method)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/ville?ville=Tunis",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "ville"],
+							"query": [{"key": "ville", "value": "Tunis"}]
+						}
+					}
+				},
+				{
+					"name": "GET - [Atelier 8] Véhicules par ville et catégorie (Query Method)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/recherche?ville=Tunis&categorie=BERLINE",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "recherche"],
+							"query": [
+								{"key": "ville", "value": "Tunis"},
+								{"key": "categorie", "value": "BERLINE"}
+							]
+						}
+					}
+				},
+				{
+					"name": "GET - [Atelier 8] Véhicules par statut paginé (Query Method)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/statut?statut=DISPONIBLE&page=0&size=5",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "statut"],
+							"query": [
+								{"key": "statut", "value": "DISPONIBLE"},
+								{"key": "page", "value": "0"},
+								{"key": "size", "value": "5"}
+							]
+						}
+					}
+				},
+				{
+					"name": "GET - [Atelier 8] Véhicules disponibles sur période (JPQL)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/disponibles?ville=Tunis&categorie=BERLINE&dateDebut=2026-12-01&dateFin=2026-12-05",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "disponibles"],
+							"query": [
+								{"key": "ville", "value": "Tunis"},
+								{"key": "categorie", "value": "BERLINE"},
+								{"key": "dateDebut", "value": "2026-12-01"},
+								{"key": "dateFin", "value": "2026-12-05"}
+							]
+						}
+					}
+				},
+				{
+					"name": "POST - [Validation 400] Véhicule sans immatriculation",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"marque\": \"Peugeot\",\n    \"modele\": \"208\",\n    \"categorie\": \"CITADINE\",\n    \"tarifJournalier\": 85.00\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/vehicules",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules"]
+						}
+					}
+				},
+				{
+					"name": "DELETE - Supprimer un véhicule",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/{{vehiculeId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "{{vehiculeId}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "03. Employés (CRUD & Affectation)",
+			"item": [
+				{
+					"name": "GET - Lister tous les employés",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/employes",
+							"host": ["{{baseUrl}}"],
+							"path": ["employes"]
+						}
+					}
+				},
+				{
+					"name": "GET - Consulter un employé par ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/employes/{{employeId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["employes", "{{employeId}}"]
+						}
+					}
+				},
+				{
+					"name": "POST - Créer un employé (201)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var json = pm.response.json();",
+									"    if (json.id) pm.collectionVariables.set('employeId', json.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Ben Ali\",\n    \"prenom\": \"Sami\",\n    \"role\": \"AGENT\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/employes",
+							"host": ["{{baseUrl}}"],
+							"path": ["employes"]
+						}
+					}
+				},
+				{
+					"name": "PUT - Modifier un employé",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Ben Ali\",\n    \"prenom\": \"Sami\",\n    \"role\": \"MANAGER\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/employes/{{employeId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["employes", "{{employeId}}"]
+						}
+					}
+				},
+				{
+					"name": "PUT - [Atelier 7] Affecter employé à agence",
+					"request": {
+						"method": "PUT",
+						"url": {
+							"raw": "{{baseUrl}}/employes/{{employeId}}/affecter-agence/{{agenceId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["employes", "{{employeId}}", "affecter-agence", "{{agenceId}}"]
+						}
+					}
+				},
+				{
+					"name": "PUT - [Atelier 7] Désaffecter employé de son agence",
+					"request": {
+						"method": "PUT",
+						"url": {
+							"raw": "{{baseUrl}}/employes/{{employeId}}/desaffecter-agence",
+							"host": ["{{baseUrl}}"],
+							"path": ["employes", "{{employeId}}", "desaffecter-agence"]
+						}
+					}
+				},
+				{
+					"name": "DELETE - Supprimer un employé",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/employes/{{employeId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["employes", "{{employeId}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "04. Clients (CRUD & Validation)",
+			"item": [
+				{
+					"name": "GET - Lister tous les clients",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/clients",
+							"host": ["{{baseUrl}}"],
+							"path": ["clients"]
+						}
+					}
+				},
+				{
+					"name": "GET - Consulter un client par ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/clients/{{clientId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["clients", "{{clientId}}"]
+						}
+					}
+				},
+				{
+					"name": "POST - Créer un client valide (201)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var json = pm.response.json();",
+									"    if (json.id) pm.collectionVariables.set('clientId', json.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Trabelsi\",\n    \"prenom\": \"Amine\",\n    \"email\": \"amine.trabelsi@email.com\",\n    \"telephone\": \"+216 20 123 456\",\n    \"numPermis\": \"B1234567\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/clients",
+							"host": ["{{baseUrl}}"],
+							"path": ["clients"]
+						}
+					}
+				},
+				{
+					"name": "PUT - Modifier un client",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Trabelsi\",\n    \"prenom\": \"Amine\",\n    \"email\": \"amine.trabelsi@email.com\",\n    \"telephone\": \"+216 22 999 888\",\n    \"numPermis\": \"B1234567\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/clients/{{clientId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["clients", "{{clientId}}"]
+						}
+					}
+				},
+				{
+					"name": "POST - [Validation 400] Client email invalide",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Dupont\",\n    \"prenom\": \"Jean\",\n    \"email\": \"email_invalide_sans_arobase\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/clients",
+							"host": ["{{baseUrl}}"],
+							"path": ["clients"]
+						}
+					}
+				},
+				{
+					"name": "DELETE - Supprimer un client",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/clients/{{clientId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["clients", "{{clientId}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "05. Réservations (CRUD, Validator & Stats JPQL)",
+			"item": [
+				{
+					"name": "GET - Lister toutes les réservations",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/reservations",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservations"]
+						}
+					}
+				},
+				{
+					"name": "GET - Consulter une réservation par ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/reservations/{{reservationId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservations", "{{reservationId}}"]
+						}
+					}
+				},
+				{
+					"name": "POST - Créer une réservation valide (201)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var json = pm.response.json();",
+									"    if (json.id) pm.collectionVariables.set('reservationId', json.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"clientId\": {{clientId}},\n    \"vehiculeId\": {{vehiculeId}},\n    \"dateDebut\": \"2026-12-10\",\n    \"dateFin\": \"2026-12-15\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/reservations",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservations"]
+						}
+					}
+				},
+				{
+					"name": "PUT - Modifier une réservation",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"clientId\": {{clientId}},\n    \"vehiculeId\": {{vehiculeId}},\n    \"dateDebut\": \"2026-12-12\",\n    \"dateFin\": \"2026-12-18\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/reservations/{{reservationId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservations", "{{reservationId}}"]
+						}
+					}
+				},
+				{
+					"name": "POST - [Validation 400] Réservation sans dates",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"clientId\": {{clientId}},\n    \"vehiculeId\": {{vehiculeId}}\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/reservations",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservations"]
+						}
+					}
+				},
+				{
+					"name": "POST - [Validator 400] Dates incohérentes (dateFin <= dateDebut)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"clientId\": {{clientId}},\n    \"vehiculeId\": {{vehiculeId}},\n    \"dateDebut\": \"2026-12-15\",\n    \"dateFin\": \"2026-12-10\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/reservations",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservations"]
+						}
+					}
+				},
+				{
+					"name": "GET - [Atelier 8] Top 5 clients par réservations (JPQL)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/reservations/top-clients?limit=5",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservations", "top-clients"],
+							"query": [{"key": "limit", "value": "5"}]
+						}
+					}
+				},
+				{
+					"name": "GET - [Atelier 8] Chiffre d'affaires par agence (JPQL)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/reservations/chiffre-affaires-agences",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservations", "chiffre-affaires-agences"]
+						}
+					}
+				},
+				{
+					"name": "DELETE - Supprimer une réservation",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/reservations/{{reservationId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservations", "{{reservationId}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "06. Contrats (CRUD & Validation)",
+			"item": [
+				{
+					"name": "GET - Lister tous les contrats",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/contrats",
+							"host": ["{{baseUrl}}"],
+							"path": ["contrats"]
+						}
+					}
+				},
+				{
+					"name": "GET - Consulter un contrat par ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/contrats/{{contratId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["contrats", "{{contratId}}"]
+						}
+					}
+				},
+				{
+					"name": "POST - Créer un contrat (201)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var json = pm.response.json();",
+									"    if (json.id) pm.collectionVariables.set('contratId', json.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dateSignature\": \"2026-12-03\",\n    \"montantTotal\": 540.00,\n    \"valide\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/contrats",
+							"host": ["{{baseUrl}}"],
+							"path": ["contrats"]
+						}
+					}
+				},
+				{
+					"name": "PUT - Modifier un contrat",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dateSignature\": \"2026-12-03\",\n    \"montantTotal\": 600.00,\n    \"valide\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/contrats/{{contratId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["contrats", "{{contratId}}"]
+						}
+					}
+				},
+				{
+					"name": "POST - [Validation 400] Contrat montant négatif",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dateSignature\": \"2026-12-03\",\n    \"montantTotal\": -100.00,\n    \"valide\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/contrats",
+							"host": ["{{baseUrl}}"],
+							"path": ["contrats"]
+						}
+					}
+				},
+				{
+					"name": "DELETE - Supprimer un contrat",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/contrats/{{contratId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["contrats", "{{contratId}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "07. Paiements (CRUD & Validation)",
+			"item": [
+				{
+					"name": "GET - Lister tous les paiements",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/paiements",
+							"host": ["{{baseUrl}}"],
+							"path": ["paiements"]
+						}
+					}
+				},
+				{
+					"name": "GET - Consulter un paiement par ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/paiements/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["paiements", "1"]
+						}
+					}
+				},
+				{
+					"name": "POST - Enregistrer un paiement valide (201)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"montant\": 250.00,\n    \"datePaiement\": \"2026-12-03\",\n    \"modePaiement\": \"CARTE\",\n    \"contratId\": {{contratId}}\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/paiements",
+							"host": ["{{baseUrl}}"],
+							"path": ["paiements"]
+						}
+					}
+				},
+				{
+					"name": "POST - [Validation 400] Paiement montant négatif",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"montant\": -50.00,\n    \"modePaiement\": \"CARTE\",\n    \"contratId\": {{contratId}}\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/paiements",
+							"host": ["{{baseUrl}}"],
+							"path": ["paiements"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "08. Équipements & Maintenances (CRUD)",
+			"item": [
+				{
+					"name": "GET - Lister équipements",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/equipements",
+							"host": ["{{baseUrl}}"],
+							"path": ["equipements"]
+						}
+					}
+				},
+				{
+					"name": "POST - Créer un équipement (201)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"libelle\": \"GPS Intégré\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/equipements",
+							"host": ["{{baseUrl}}"],
+							"path": ["equipements"]
+						}
+					}
+				},
+				{
+					"name": "GET - Lister maintenances",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/maintenances",
+							"host": ["{{baseUrl}}"],
+							"path": ["maintenances"]
+						}
+					}
+				},
+				{
+					"name": "POST - Créer une maintenance (201)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dateDebut\": \"2026-12-01\",\n    \"dateFin\": \"2026-12-02\",\n    \"description\": \"Vidange et révision\",\n    \"vehiculeId\": {{vehiculeId}}\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/maintenances",
+							"host": ["{{baseUrl}}"],
+							"path": ["maintenances"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "09. Gestion d'Erreurs (404 Not Found)",
+			"item": [
+				{
+					"name": "GET - Véhicule inexistant (404)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/99999",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "99999"]
+						}
+					}
+				},
+				{
+					"name": "GET - Client inexistant (404)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/clients/99999",
+							"host": ["{{baseUrl}}"],
+							"path": ["clients", "99999"]
+						}
+					}
+				},
+				{
+					"name": "PUT - Affecter véhicule inexistant (404)",
+					"request": {
+						"method": "PUT",
+						"url": {
+							"raw": "{{baseUrl}}/vehicules/99999/affecter-agence/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["vehicules", "99999", "affecter-agence", "1"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{"key": "baseUrl", "value": "http://localhost:8081/api", "type": "string"},
+		{"key": "agenceId", "value": "1", "type": "string"},
+		{"key": "vehiculeId", "value": "1", "type": "string"},
+		{"key": "employeId", "value": "1", "type": "string"},
+		{"key": "clientId", "value": "1", "type": "string"},
+		{"key": "reservationId", "value": "1", "type": "string"},
+		{"key": "contratId", "value": "1", "type": "string"}
+	]
+}
