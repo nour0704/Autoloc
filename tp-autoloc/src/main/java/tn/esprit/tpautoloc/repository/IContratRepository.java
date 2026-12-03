@@ -6,10 +6,16 @@ import org.springframework.data.repository.query.Param;
 import tn.esprit.tpautoloc.domain.Contrat;
 import tn.esprit.tpautoloc.web.dto.ChiffreAffaireAgenceDTO;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
 public interface IContratRepository extends JpaRepository<Contrat, Long> {
+
+    // --- Partie I : Query Methods ---
+    List<Contrat> findByValide(boolean valide);
+
+    List<Contrat> findByMontantTotalGreaterThan(BigDecimal montant);
 
     // --- Partie II : Exercice 9 (JPQL Agrégation + Projection DTO) ---
     @Query("""

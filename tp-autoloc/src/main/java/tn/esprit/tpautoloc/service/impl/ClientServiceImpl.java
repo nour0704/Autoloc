@@ -87,4 +87,20 @@ public class ClientServiceImpl implements IClientService {
     public boolean existsById(Long id) {
         return clientRepository.existsById(id);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ClientDTO findByEmail(String email) {
+        return clientRepository.findByEmail(email)
+                .map(clientMapper::toDto)
+                .orElseThrow(() -> new ResourceNotFoundException("Client introuvable avec l'email : " + email));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ClientDTO> rechercherClients(String keyword) {
+        return clientRepository.rechercherClients(keyword).stream()
+                .map(clientMapper::toDto)
+                .toList();
+    }
 }

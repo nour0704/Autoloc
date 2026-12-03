@@ -10,8 +10,10 @@ import tn.esprit.tpautoloc.repository.IMaintenanceRepository;
 import tn.esprit.tpautoloc.repository.IVehiculeRepository;
 import tn.esprit.tpautoloc.service.IMaintenanceService;
 import tn.esprit.tpautoloc.web.dto.MaintenanceDTO;
+import tn.esprit.tpautoloc.web.dto.MaintenanceVehiculeStatsDTO;
 import tn.esprit.tpautoloc.web.mapper.MaintenanceMapper;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -96,5 +98,27 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Transactional(readOnly = true)
     public boolean existsById(Long id) {
         return maintenanceRepository.existsById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<MaintenanceDTO> findByVehiculeId(Long vehiculeId) {
+        return maintenanceRepository.findByVehicule_IdVehicule(vehiculeId).stream()
+                .map(maintenanceMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<MaintenanceDTO> trouverMaintenancesEnCours(LocalDate aujourdhui) {
+        return maintenanceRepository.trouverMaintenancesEnCours(aujourdhui).stream()
+                .map(maintenanceMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<MaintenanceVehiculeStatsDTO> statistiquesParVehicule() {
+        return maintenanceRepository.statistiquesParVehicule();
     }
 }

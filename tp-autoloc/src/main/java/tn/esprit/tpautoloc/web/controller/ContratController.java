@@ -11,8 +11,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpautoloc.service.IContratService;
+import tn.esprit.tpautoloc.web.dto.ChiffreAffaireAgenceDTO;
 import tn.esprit.tpautoloc.web.dto.ContratDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -72,5 +74,24 @@ public class ContratController {
     public ResponseEntity<Void> deleteById(@Parameter(description = "Identifiant du contrat") @PathVariable Long id) {
         contratService.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Lister les contrats valides/invalides (Query Method)")
+    @GetMapping("/valides")
+    public ResponseEntity<List<ContratDTO>> findByValide(@RequestParam(defaultValue = "true") boolean valide) {
+        return ResponseEntity.ok(contratService.findByValide(valide));
+    }
+
+    @Operation(summary = "Contrats arrivant à échéance proche (JPQL)")
+    @GetMapping("/echeance-proche")
+    public ResponseEntity<List<ContratDTO>> trouverContratsAEcheanceProche(@RequestParam(defaultValue = "30") int jours) {
+        LocalDate aujourdhui = LocalDate.now();
+        return ResponseEntity.ok(contratService.trouverContratsAEcheanceProche(aujourdhui, aujourdhui.plusDays(jours)));
+    }
+
+    @Operation(summary = "Chiffre d'affaires par agence (JPQL)")
+    @GetMapping("/stats/chiffre-affaires-agences")
+    public ResponseEntity<List<ChiffreAffaireAgenceDTO>> chiffreAffaireParAgence() {
+        return ResponseEntity.ok(contratService.chiffreAffaireParAgence());
     }
 }

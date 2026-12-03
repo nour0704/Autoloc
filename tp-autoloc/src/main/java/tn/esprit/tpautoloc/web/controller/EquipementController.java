@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpautoloc.service.IEquipementService;
 import tn.esprit.tpautoloc.web.dto.EquipementDTO;
+import tn.esprit.tpautoloc.web.dto.EquipementUsageStatsDTO;
 
 import java.util.List;
 
@@ -72,5 +73,17 @@ public class EquipementController {
     public ResponseEntity<Void> deleteById(@Parameter(description = "Identifiant de l'équipement") @PathVariable Long id) {
         equipementService.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Rechercher des équipements par libellé (JPQL)")
+    @GetMapping("/recherche")
+    public ResponseEntity<List<EquipementDTO>> rechercherParLibelle(@RequestParam String libelle) {
+        return ResponseEntity.ok(equipementService.rechercherParLibelle(libelle));
+    }
+
+    @Operation(summary = "Statistiques d'utilisation des équipements (JPQL)")
+    @GetMapping("/stats")
+    public ResponseEntity<List<EquipementUsageStatsDTO>> statistiquesUtilisation() {
+        return ResponseEntity.ok(equipementService.statistiquesUtilisation());
     }
 }

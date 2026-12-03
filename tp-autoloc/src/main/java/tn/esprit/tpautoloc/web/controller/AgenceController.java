@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpautoloc.service.IAgenceService;
 import tn.esprit.tpautoloc.web.dto.AgenceDTO;
+import tn.esprit.tpautoloc.web.dto.AgenceStatsDTO;
 
 import java.util.List;
 
@@ -72,5 +73,17 @@ public class AgenceController {
     public ResponseEntity<Void> deleteById(@Parameter(description = "Identifiant de l'agence") @PathVariable Long id) {
         agenceService.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Rechercher des agences par mot-clé (JPQL)")
+    @GetMapping("/recherche")
+    public ResponseEntity<List<AgenceDTO>> rechercherParMotCle(@RequestParam String keyword) {
+        return ResponseEntity.ok(agenceService.rechercherParMotCle(keyword));
+    }
+
+    @Operation(summary = "Statistiques par agence (JPQL)")
+    @GetMapping("/stats")
+    public ResponseEntity<List<AgenceStatsDTO>> statistiquesAgences() {
+        return ResponseEntity.ok(agenceService.statistiquesAgences());
     }
 }

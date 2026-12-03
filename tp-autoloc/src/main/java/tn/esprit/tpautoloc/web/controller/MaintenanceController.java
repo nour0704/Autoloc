@@ -12,7 +12,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpautoloc.service.IMaintenanceService;
 import tn.esprit.tpautoloc.web.dto.MaintenanceDTO;
+import tn.esprit.tpautoloc.web.dto.MaintenanceVehiculeStatsDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -72,5 +74,23 @@ public class MaintenanceController {
     public ResponseEntity<Void> deleteById(@Parameter(description = "Identifiant de la maintenance") @PathVariable Long id) {
         maintenanceService.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Lister les maintenances d'un véhicule (Query Method)")
+    @GetMapping("/vehicule/{vehiculeId}")
+    public ResponseEntity<List<MaintenanceDTO>> findByVehiculeId(@PathVariable Long vehiculeId) {
+        return ResponseEntity.ok(maintenanceService.findByVehiculeId(vehiculeId));
+    }
+
+    @Operation(summary = "Lister les maintenances en cours (JPQL)")
+    @GetMapping("/en-cours")
+    public ResponseEntity<List<MaintenanceDTO>> trouverMaintenancesEnCours() {
+        return ResponseEntity.ok(maintenanceService.trouverMaintenancesEnCours(LocalDate.now()));
+    }
+
+    @Operation(summary = "Statistiques des maintenances par véhicule (JPQL)")
+    @GetMapping("/stats/par-vehicule")
+    public ResponseEntity<List<MaintenanceVehiculeStatsDTO>> statistiquesParVehicule() {
+        return ResponseEntity.ok(maintenanceService.statistiquesParVehicule());
     }
 }

@@ -5,11 +5,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.tpautoloc.domain.Agence;
 import tn.esprit.tpautoloc.domain.Employe;
+import tn.esprit.tpautoloc.domain.enums.RoleEmploye;
 import tn.esprit.tpautoloc.exception.ResourceNotFoundException;
 import tn.esprit.tpautoloc.repository.IAgenceRepository;
 import tn.esprit.tpautoloc.repository.IEmployeRepository;
 import tn.esprit.tpautoloc.service.IEmployeService;
 import tn.esprit.tpautoloc.web.dto.EmployeDTO;
+import tn.esprit.tpautoloc.web.dto.EmployeRoleStatsDTO;
 import tn.esprit.tpautoloc.web.mapper.EmployeMapper;
 
 import java.util.List;
@@ -114,5 +116,27 @@ public class EmployeServiceImpl implements IEmployeService {
         employe.setAgence(null);
         Employe saved = employeRepository.save(employe);
         return employeMapper.toDto(saved);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeDTO> findByNomContaining(String nom) {
+        return employeRepository.findByNomContaining(nom).stream()
+                .map(employeMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeDTO> rechercherParAgenceEtRole(Long agenceId, RoleEmploye role) {
+        return employeRepository.rechercherParAgenceEtRole(agenceId, role).stream()
+                .map(employeMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeRoleStatsDTO> statistiquesParRole() {
+        return employeRepository.statistiquesParRole();
     }
 }

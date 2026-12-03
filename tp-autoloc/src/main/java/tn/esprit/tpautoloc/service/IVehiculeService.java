@@ -5,6 +5,7 @@ import org.springframework.data.domain.Pageable;
 import tn.esprit.tpautoloc.domain.enums.CategorieVehicule;
 import tn.esprit.tpautoloc.domain.enums.StatutVehicule;
 import tn.esprit.tpautoloc.web.dto.VehiculeDTO;
+import tn.esprit.tpautoloc.web.dto.VehiculeStatutStatsDTO;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -37,4 +38,6 @@ public interface IVehiculeService {
     Page<VehiculeDTO> findByStatut(StatutVehicule statut, Pageable pageable);
     List<VehiculeDTO> findByAgenceVilleAndCategorie(String ville, CategorieVehicule categorie);
     List<VehiculeDTO> rechercherVehiculesDisponibles(String ville, CategorieVehicule categorie, LocalDate dateDebut, LocalDate dateFin);
+    List<VehiculeDTO> trouverVehiculesAReleaser(LocalDate aujourdhui);
+    List<VehiculeStatutStatsDTO> statistiquesParStatut();
 }

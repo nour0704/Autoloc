@@ -888,6 +888,95 @@
 					}
 				}
 			]
+		},
+		{
+			"name": "10. Stats & JPQL (Toutes les entités)",
+			"item": [
+				{
+					"name": "Agences - Recherche mot-clé (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/agences/recherche?keyword=Tunis", "host": ["{{baseUrl}}"], "path": ["agences", "recherche"], "query": [{"key": "keyword", "value": "Tunis"}]}}
+				},
+				{
+					"name": "Agences - Statistiques véhicules & employés (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/agences/stats", "host": ["{{baseUrl}}"], "path": ["agences", "stats"]}}
+				},
+				{
+					"name": "Véhicules - À libérer (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/vehicules/a-liberer", "host": ["{{baseUrl}}"], "path": ["vehicules", "a-liberer"]}}
+				},
+				{
+					"name": "Véhicules - Statistiques par statut (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/vehicules/stats/par-statut", "host": ["{{baseUrl}}"], "path": ["vehicules", "stats", "par-statut"]}}
+				},
+				{
+					"name": "Clients - Recherche mot-clé (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/clients/recherche?keyword=Amine", "host": ["{{baseUrl}}"], "path": ["clients", "recherche"], "query": [{"key": "keyword", "value": "Amine"}]}}
+				},
+				{
+					"name": "Clients - Recherche par email (Query Method)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/clients/email?email=amine.trabelsi@email.com", "host": ["{{baseUrl}}"], "path": ["clients", "email"], "query": [{"key": "email", "value": "amine.trabelsi@email.com"}]}}
+				},
+				{
+					"name": "Employés - Recherche par nom (Query Method)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/employes/recherche?nom=Ben", "host": ["{{baseUrl}}"], "path": ["employes", "recherche"], "query": [{"key": "nom", "value": "Ben"}]}}
+				},
+				{
+					"name": "Employés - Par agence et rôle (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/employes/agence/{{agenceId}}/role/AGENT", "host": ["{{baseUrl}}"], "path": ["employes", "agence", "{{agenceId}}", "role", "AGENT"]}}
+				},
+				{
+					"name": "Employés - Statistiques par rôle (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/employes/stats/par-role", "host": ["{{baseUrl}}"], "path": ["employes", "stats", "par-role"]}}
+				},
+				{
+					"name": "Réservations - Top 5 Clients (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/reservations/top-clients?limit=5", "host": ["{{baseUrl}}"], "path": ["reservations", "top-clients"], "query": [{"key": "limit", "value": "5"}]}}
+				},
+				{
+					"name": "Contrats - Valides (Query Method)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/contrats/valides?valide=true", "host": ["{{baseUrl}}"], "path": ["contrats", "valides"], "query": [{"key": "valide", "value": "true"}]}}
+				},
+				{
+					"name": "Contrats - Échéance proche 30j (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/contrats/echeance-proche?jours=30", "host": ["{{baseUrl}}"], "path": ["contrats", "echeance-proche"], "query": [{"key": "jours", "value": "30"}]}}
+				},
+				{
+					"name": "Contrats - Chiffre d'affaires par agence (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/contrats/stats/chiffre-affaires-agences", "host": ["{{baseUrl}}"], "path": ["contrats", "stats", "chiffre-affaires-agences"]}}
+				},
+				{
+					"name": "Paiements - Par contrat (Query Method)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/paiements/contrat/{{contratId}}", "host": ["{{baseUrl}}"], "path": ["paiements", "contrat", "{{contratId}}"]}}
+				},
+				{
+					"name": "Paiements - Total payé pour un contrat (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/paiements/contrat/{{contratId}}/total", "host": ["{{baseUrl}}"], "path": ["paiements", "contrat", "{{contratId}}", "total"]}}
+				},
+				{
+					"name": "Paiements - Statistiques par mode (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/paiements/stats/par-mode", "host": ["{{baseUrl}}"], "path": ["paiements", "stats", "par-mode"]}}
+				},
+				{
+					"name": "Équipements - Recherche par libellé (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/equipements/recherche?libelle=GPS", "host": ["{{baseUrl}}"], "path": ["equipements", "recherche"], "query": [{"key": "libelle", "value": "GPS"}]}}
+				},
+				{
+					"name": "Équipements - Statistiques d'utilisation (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/equipements/stats", "host": ["{{baseUrl}}"], "path": ["equipements", "stats"]}}
+				},
+				{
+					"name": "Maintenances - Par véhicule (Query Method)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/maintenances/vehicule/{{vehiculeId}}", "host": ["{{baseUrl}}"], "path": ["maintenances", "vehicule", "{{vehiculeId}}"]}}
+				},
+				{
+					"name": "Maintenances - En cours (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/maintenances/en-cours", "host": ["{{baseUrl}}"], "path": ["maintenances", "en-cours"]}}
+				},
+				{
+					"name": "Maintenances - Statistiques par véhicule (JPQL)",
+					"request": {"method": "GET", "url": {"raw": "{{baseUrl}}/maintenances/stats/par-vehicule", "host": ["{{baseUrl}}"], "path": ["maintenances", "stats", "par-vehicule"]}}
+				}
+			]
 		}
 	],
 	"variable": [

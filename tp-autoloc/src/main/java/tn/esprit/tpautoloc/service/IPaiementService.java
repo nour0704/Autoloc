@@ -1,7 +1,10 @@
 package tn.esprit.tpautoloc.service;
 
 import tn.esprit.tpautoloc.web.dto.PaiementDTO;
+import tn.esprit.tpautoloc.web.dto.PaiementModeStatsDTO;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IPaiementService {
@@ -19,4 +22,9 @@ public interface IPaiementService {
 
     long count();
     boolean existsById(Long id);
+
+    List<PaiementDTO> findByContratId(Long contratId);
+    List<PaiementDTO> findByDatePaiementBetween(LocalDate debut, LocalDate fin);
+    BigDecimal calculerTotalParContrat(Long contratId);
+    List<PaiementModeStatsDTO> statistiquesParMode();
 }

@@ -1,6 +1,7 @@
 package tn.esprit.tpautoloc.service;
 
 import tn.esprit.tpautoloc.web.dto.AgenceDTO;
+import tn.esprit.tpautoloc.web.dto.AgenceStatsDTO;
 
 import java.util.List;
 
@@ -24,4 +25,7 @@ public interface IAgenceService {
     void deleteById(Long id);
     long count();
     boolean existsById(Long id);
+
+    List<AgenceDTO> rechercherParMotCle(String keyword);
+    List<AgenceStatsDTO> statistiquesAgences();
 }

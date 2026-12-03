@@ -10,8 +10,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.tpautoloc.domain.enums.RoleEmploye;
 import tn.esprit.tpautoloc.service.IEmployeService;
 import tn.esprit.tpautoloc.web.dto.EmployeDTO;
+import tn.esprit.tpautoloc.web.dto.EmployeRoleStatsDTO;
 
 import java.util.List;
 
@@ -95,5 +97,25 @@ public class EmployeController {
     public ResponseEntity<EmployeDTO> desaffecterEmployeDeAgence(
             @Parameter(description = "Identifiant de l'employé") @PathVariable Long employeId) {
         return ResponseEntity.ok(employeService.desaffecterEmployeDeAgence(employeId));
+    }
+
+    @Operation(summary = "Rechercher des employés par nom (Query Method)")
+    @GetMapping("/recherche")
+    public ResponseEntity<List<EmployeDTO>> findByNomContaining(@RequestParam String nom) {
+        return ResponseEntity.ok(employeService.findByNomContaining(nom));
+    }
+
+    @Operation(summary = "Rechercher des employés par agence et rôle (JPQL)")
+    @GetMapping("/agence/{agenceId}/role/{role}")
+    public ResponseEntity<List<EmployeDTO>> rechercherParAgenceEtRole(
+            @PathVariable Long agenceId,
+            @PathVariable RoleEmploye role) {
+        return ResponseEntity.ok(employeService.rechercherParAgenceEtRole(agenceId, role));
+    }
+
+    @Operation(summary = "Statistiques des employés par rôle (JPQL)")
+    @GetMapping("/stats/par-role")
+    public ResponseEntity<List<EmployeRoleStatsDTO>> statistiquesParRole() {
+        return ResponseEntity.ok(employeService.statistiquesParRole());
     }
 }

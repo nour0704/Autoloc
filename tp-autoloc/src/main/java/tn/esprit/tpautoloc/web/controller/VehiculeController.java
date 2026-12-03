@@ -17,6 +17,7 @@ import tn.esprit.tpautoloc.domain.enums.CategorieVehicule;
 import tn.esprit.tpautoloc.domain.enums.StatutVehicule;
 import tn.esprit.tpautoloc.service.IVehiculeService;
 import tn.esprit.tpautoloc.web.dto.VehiculeDTO;
+import tn.esprit.tpautoloc.web.dto.VehiculeStatutStatsDTO;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -134,5 +135,17 @@ public class VehiculeController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
         return ResponseEntity.ok(vehiculeService.rechercherVehiculesDisponibles(ville, categorie, dateDebut, dateFin));
+    }
+
+    @Operation(summary = "Véhicules dont la réservation est terminée et à libérer (JPQL)")
+    @GetMapping("/a-liberer")
+    public ResponseEntity<List<VehiculeDTO>> trouverVehiculesAReleaser() {
+        return ResponseEntity.ok(vehiculeService.trouverVehiculesAReleaser(LocalDate.now()));
+    }
+
+    @Operation(summary = "Statistiques des véhicules par statut (JPQL)")
+    @GetMapping("/stats/par-statut")
+    public ResponseEntity<List<VehiculeStatutStatsDTO>> statistiquesParStatut() {
+        return ResponseEntity.ok(vehiculeService.statistiquesParStatut());
     }
 }

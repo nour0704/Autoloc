@@ -14,6 +14,7 @@ import tn.esprit.tpautoloc.repository.IAgenceRepository;
 import tn.esprit.tpautoloc.repository.IVehiculeRepository;
 import tn.esprit.tpautoloc.service.IVehiculeService;
 import tn.esprit.tpautoloc.web.dto.VehiculeDTO;
+import tn.esprit.tpautoloc.web.dto.VehiculeStatutStatsDTO;
 import tn.esprit.tpautoloc.web.mapper.VehiculeMapper;
 
 import java.math.BigDecimal;
@@ -154,5 +155,19 @@ public class VehiculeServiceImpl implements IVehiculeService {
         return vehiculeRepository.rechercherVehiculesDisponibles(ville, categorie, dateDebut, dateFin).stream()
                 .map(vehiculeMapper::toDto)
                 .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> trouverVehiculesAReleaser(LocalDate aujourdhui) {
+        return vehiculeRepository.trouverVehiculesAReleaser(aujourdhui).stream()
+                .map(vehiculeMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeStatutStatsDTO> statistiquesParStatut() {
+        return vehiculeRepository.statistiquesParStatut();
     }
 }

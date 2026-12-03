@@ -1,6 +1,7 @@
 package tn.esprit.tpautoloc.service;
 
 import tn.esprit.tpautoloc.web.dto.EquipementDTO;
+import tn.esprit.tpautoloc.web.dto.EquipementUsageStatsDTO;
 
 import java.util.List;
 
@@ -24,4 +25,7 @@ public interface IEquipementService {
     void deleteById(Long id);
     long count();
     boolean existsById(Long id);
+
+    List<EquipementDTO> rechercherParLibelle(String libelle);
+    List<EquipementUsageStatsDTO> statistiquesUtilisation();
 }

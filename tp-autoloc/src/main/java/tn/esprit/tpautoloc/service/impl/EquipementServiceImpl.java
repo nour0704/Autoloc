@@ -8,6 +8,7 @@ import tn.esprit.tpautoloc.exception.ResourceNotFoundException;
 import tn.esprit.tpautoloc.repository.IEquipementRepository;
 import tn.esprit.tpautoloc.service.IEquipementService;
 import tn.esprit.tpautoloc.web.dto.EquipementDTO;
+import tn.esprit.tpautoloc.web.dto.EquipementUsageStatsDTO;
 import tn.esprit.tpautoloc.web.mapper.EquipementMapper;
 
 import java.util.List;
@@ -79,5 +80,19 @@ public class EquipementServiceImpl implements IEquipementService {
     @Transactional(readOnly = true)
     public boolean existsById(Long id) {
         return equipementRepository.existsById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EquipementDTO> rechercherParLibelle(String libelle) {
+        return equipementRepository.rechercherParLibelle(libelle).stream()
+                .map(equipementMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EquipementUsageStatsDTO> statistiquesUtilisation() {
+        return equipementRepository.statistiquesUtilisation();
     }
 }

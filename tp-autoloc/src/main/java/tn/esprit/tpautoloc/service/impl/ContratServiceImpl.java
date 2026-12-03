@@ -12,6 +12,7 @@ import tn.esprit.tpautoloc.web.dto.ContratDTO;
 import tn.esprit.tpautoloc.web.mapper.ContratMapper;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -89,5 +90,21 @@ public class ContratServiceImpl implements IContratService {
     @Transactional(readOnly = true)
     public List<ChiffreAffaireAgenceDTO> chiffreAffaireParAgence() {
         return contratRepository.chiffreAffaireParAgence();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ContratDTO> findByValide(boolean valide) {
+        return contratRepository.findByValide(valide).stream()
+                .map(contratMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ContratDTO> trouverContratsAEcheanceProche(LocalDate aujourdhui, LocalDate dateLimite) {
+        return contratRepository.trouverContratsAEcheanceProche(aujourdhui, dateLimite).stream()
+                .map(contratMapper::toDto)
+                .toList();
     }
 }

@@ -1,6 +1,8 @@
 package tn.esprit.tpautoloc.service;
 
+import tn.esprit.tpautoloc.domain.enums.RoleEmploye;
 import tn.esprit.tpautoloc.web.dto.EmployeDTO;
+import tn.esprit.tpautoloc.web.dto.EmployeRoleStatsDTO;
 
 import java.util.List;
 
@@ -27,4 +29,8 @@ public interface IEmployeService {
 
     EmployeDTO affecterEmployeAAgence(Long employeId, Long agenceId);
     EmployeDTO desaffecterEmployeDeAgence(Long employeId);
+
+    List<EmployeDTO> findByNomContaining(String nom);
+    List<EmployeDTO> rechercherParAgenceEtRole(Long agenceId, RoleEmploye role);
+    List<EmployeRoleStatsDTO> statistiquesParRole();
 }

@@ -13,10 +13,8 @@ import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.tpautoloc.domain.*;
 import tn.esprit.tpautoloc.domain.enums.*;
 import tn.esprit.tpautoloc.exception.GlobalExceptionHandler;
-import tn.esprit.tpautoloc.web.controller.ReservationController;
-import tn.esprit.tpautoloc.web.controller.VehiculeController;
-import tn.esprit.tpautoloc.web.dto.ChiffreAffaireAgenceDTO;
-import tn.esprit.tpautoloc.web.dto.TopClientDTO;
+import tn.esprit.tpautoloc.web.controller.*;
+import tn.esprit.tpautoloc.web.dto.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -44,11 +42,29 @@ class Atelier8QueryMethodsAndJpqlTest {
     private IPaiementRepository paiementRepository;
     @Autowired
     private IContratRepository contratRepository;
+    @Autowired
+    private IEquipementRepository equipementRepository;
+    @Autowired
+    private IMaintenanceRepository maintenanceRepository;
 
     @Autowired
     private VehiculeController vehiculeController;
     @Autowired
     private ReservationController reservationController;
+    @Autowired
+    private AgenceController agenceController;
+    @Autowired
+    private ClientController clientController;
+    @Autowired
+    private EmployeController employeController;
+    @Autowired
+    private ContratController contratController;
+    @Autowired
+    private PaiementController paiementController;
+    @Autowired
+    private EquipementController equipementController;
+    @Autowired
+    private MaintenanceController maintenanceController;
     @Autowired
     private GlobalExceptionHandler globalExceptionHandler;
 
@@ -64,7 +80,10 @@ class Atelier8QueryMethodsAndJpqlTest {
     @BeforeEach
     void setUp() {
         mockMvc = MockMvcBuilders
-                .standaloneSetup(vehiculeController, reservationController)
+                .standaloneSetup(
+                        vehiculeController, reservationController,
+                        agenceController, clientController, employeController,
+                        contratController, paiementController, equipementController, maintenanceController)
                 .setControllerAdvice(globalExceptionHandler)
                 .build();
 
@@ -292,6 +311,70 @@ class Atelier8QueryMethodsAndJpqlTest {
                 .andExpect(jsonPath("$").isArray());
 
         mockMvc.perform(get("/reservations/chiffre-affaires-agences"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+
+        // --- Nouveaux tests JPQL & Stats sur toutes les autres entités ---
+        equipementRepository.save(Equipement.builder().libelle("GPS_A8_Test").build());
+        maintenanceRepository.save(Maintenance.builder()
+                .dateDebut(LocalDate.now().minusDays(1))
+                .dateFin(LocalDate.now().plusDays(2))
+                .description("Révision A8")
+                .vehicule(v1)
+                .build());
+
+        mockMvc.perform(get("/agences/recherche").param("keyword", "VilleTestA8"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+        mockMvc.perform(get("/agences/stats"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+
+        mockMvc.perform(get("/clients/recherche").param("keyword", "BenA8"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+        mockMvc.perform(get("/clients/email").param("email", c1.getEmail()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value(c1.getEmail()));
+
+        mockMvc.perform(get("/employes/recherche").param("nom", "EmployeA8"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+        mockMvc.perform(get("/employes/stats/par-role"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+
+        mockMvc.perform(get("/contrats/valides").param("valide", "true"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+        mockMvc.perform(get("/contrats/stats/chiffre-affaires-agences"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+
+        mockMvc.perform(get("/paiements/contrat/" + contrat1.getIdContrat() + "/total"))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/paiements/stats/par-mode"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+
+        mockMvc.perform(get("/equipements/recherche").param("libelle", "GPS_A8"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].libelle").value("GPS_A8_Test"));
+        mockMvc.perform(get("/equipements/stats"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+
+        mockMvc.perform(get("/maintenances/en-cours"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+        mockMvc.perform(get("/maintenances/stats/par-vehicule"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+
+        mockMvc.perform(get("/vehicules/stats/par-statut"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+        mockMvc.perform(get("/vehicules/a-liberer"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").isArray());
     }

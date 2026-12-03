@@ -8,6 +8,7 @@ import tn.esprit.tpautoloc.exception.ResourceNotFoundException;
 import tn.esprit.tpautoloc.repository.IAgenceRepository;
 import tn.esprit.tpautoloc.service.IAgenceService;
 import tn.esprit.tpautoloc.web.dto.AgenceDTO;
+import tn.esprit.tpautoloc.web.dto.AgenceStatsDTO;
 import tn.esprit.tpautoloc.web.mapper.AgenceMapper;
 
 import java.util.List;
@@ -82,5 +83,19 @@ public class AgenceServiceImpl implements IAgenceService {
     @Transactional(readOnly = true)
     public boolean existsById(Long id) {
         return agenceRepository.existsById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AgenceDTO> rechercherParMotCle(String keyword) {
+        return agenceRepository.rechercherParMotCle(keyword).stream()
+                .map(agenceMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AgenceStatsDTO> statistiquesAgences() {
+        return agenceRepository.statistiquesAgences();
     }
 }

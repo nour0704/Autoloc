@@ -8,6 +8,7 @@ import org.springframework.data.repository.query.Param;
 import tn.esprit.tpautoloc.domain.Vehicule;
 import tn.esprit.tpautoloc.domain.enums.CategorieVehicule;
 import tn.esprit.tpautoloc.domain.enums.StatutVehicule;
+import tn.esprit.tpautoloc.web.dto.VehiculeStatutStatsDTO;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -65,4 +66,14 @@ public interface IVehiculeRepository extends JpaRepository<Vehicule, Long> {
               AND v.statut = tn.esprit.tpautoloc.domain.enums.StatutVehicule.LOUE
             """)
     List<Vehicule> trouverVehiculesAReleaser(@Param("aujourdhui") LocalDate aujourdhui);
+
+    @Query("""
+            SELECT new tn.esprit.tpautoloc.web.dto.VehiculeStatutStatsDTO(
+                v.statut, COUNT(v)
+            )
+            FROM Vehicule v
+            GROUP BY v.statut
+            ORDER BY COUNT(v) DESC
+            """)
+    List<VehiculeStatutStatsDTO> statistiquesParStatut();
 }

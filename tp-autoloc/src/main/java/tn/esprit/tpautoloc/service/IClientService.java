@@ -24,4 +24,7 @@ public interface IClientService {
     void deleteById(Long id);
     long count();
     boolean existsById(Long id);
+
+    ClientDTO findByEmail(String email);
+    List<ClientDTO> rechercherClients(String keyword);
 }

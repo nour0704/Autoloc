@@ -1,6 +1,8 @@
 package tn.esprit.tpautoloc.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import tn.esprit.tpautoloc.domain.Client;
 
 import java.util.List;
@@ -16,4 +18,13 @@ public interface IClientRepository extends JpaRepository<Client, Long> {
     List<Client> findByNomContaining(String nom);
 
     boolean existsByEmail(String email);
+
+    // --- Partie II : JPQL ---
+    @Query("""
+            SELECT c FROM Client c
+            WHERE LOWER(c.nom) LIKE LOWER(CONCAT('%', :keyword, '%'))
+               OR LOWER(c.prenom) LIKE LOWER(CONCAT('%', :keyword, '%'))
+               OR LOWER(c.email) LIKE LOWER(CONCAT('%', :keyword, '%'))
+            """)
+    List<Client> rechercherClients(@Param("keyword") String keyword);
 }

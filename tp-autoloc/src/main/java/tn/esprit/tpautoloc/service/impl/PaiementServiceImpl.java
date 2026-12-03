@@ -10,8 +10,10 @@ import tn.esprit.tpautoloc.repository.IContratRepository;
 import tn.esprit.tpautoloc.repository.IPaiementRepository;
 import tn.esprit.tpautoloc.service.IPaiementService;
 import tn.esprit.tpautoloc.web.dto.PaiementDTO;
+import tn.esprit.tpautoloc.web.dto.PaiementModeStatsDTO;
 import tn.esprit.tpautoloc.web.mapper.PaiementMapper;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -62,5 +64,29 @@ public class PaiementServiceImpl implements IPaiementService {
     @Override
     public boolean existsById(Long id) {
         return paiementRepository.existsById(id);
+    }
+
+    @Override
+    public List<PaiementDTO> findByContratId(Long contratId) {
+        return paiementRepository.findByContrat_IdContrat(contratId).stream()
+                .map(paiementMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    public List<PaiementDTO> findByDatePaiementBetween(LocalDate debut, LocalDate fin) {
+        return paiementRepository.findByDatePaiementBetween(debut, fin).stream()
+                .map(paiementMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    public BigDecimal calculerTotalParContrat(Long contratId) {
+        return paiementRepository.calculerTotalParContrat(contratId);
+    }
+
+    @Override
+    public List<PaiementModeStatsDTO> statistiquesParMode() {
+        return paiementRepository.statistiquesParMode();
     }
 }

@@ -3,6 +3,7 @@ package tn.esprit.tpautoloc.service;
 import tn.esprit.tpautoloc.web.dto.ChiffreAffaireAgenceDTO;
 import tn.esprit.tpautoloc.web.dto.ContratDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IContratService {
@@ -27,4 +28,6 @@ public interface IContratService {
     boolean existsById(Long id);
 
     List<ChiffreAffaireAgenceDTO> chiffreAffaireParAgence();
+    List<ContratDTO> findByValide(boolean valide);
+    List<ContratDTO> trouverContratsAEcheanceProche(LocalDate aujourdhui, LocalDate dateLimite);
 }
