@@ -1895,14 +1895,14 @@
     },
     {
       "name": "03. Atelier 8 — Query Methods & JPQL",
-      "description": "Partie I (méthodes dérivées) et Partie II (requêtes @Query JPQL + DTOs record).",
+      "description": "Organisée exactement selon les exercices du TP (cas nominaux + cas vides/404).",
       "item": [
         {
-          "name": "1. Partie I — Query Methods",
+          "name": "Partie I — 8.1 Véhicules (Exercice 1)",
           "description": "",
           "item": [
             {
-              "name": "Véhicules par ville",
+              "name": "8.1.1 - Véhicules par ville (200)",
               "event": [
                 {
                   "listen": "test",
@@ -1939,48 +1939,7 @@
               }
             },
             {
-              "name": "Véhicules par ville & catégorie",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/vehicules/recherche?ville=Tunis&categorie=BERLINE",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "vehicules",
-                    "recherche"
-                  ],
-                  "query": [
-                    {
-                      "key": "ville",
-                      "value": "Tunis"
-                    },
-                    {
-                      "key": "categorie",
-                      "value": "BERLINE"
-                    }
-                  ]
-                },
-                "description": "`findByAgence_VilleAndCategorie`"
-              }
-            },
-            {
-              "name": "Véhicules par statut paginé",
+              "name": "8.1.2 - Véhicules par statut avec pagination (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2025,7 +1984,48 @@
               }
             },
             {
-              "name": "Véhicules par statut & agence",
+              "name": "8.1.3 - Véhicules par ville et catégorie (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/vehicules/recherche?ville=Tunis&categorie=BERLINE",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "vehicules",
+                    "recherche"
+                  ],
+                  "query": [
+                    {
+                      "key": "ville",
+                      "value": "Tunis"
+                    },
+                    {
+                      "key": "categorie",
+                      "value": "BERLINE"
+                    }
+                  ]
+                },
+                "description": "`findByAgence_VilleAndCategorie`"
+              }
+            },
+            {
+              "name": "8.1.4 - Véhicules par statut et agence (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2059,7 +2059,7 @@
               }
             },
             {
-              "name": "Véhicules compter par statut",
+              "name": "8.1.5 - Compter véhicules par statut (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2096,7 +2096,7 @@
               }
             },
             {
-              "name": "Véhicules triés par tarif croissant",
+              "name": "8.1.6 - Véhicules triés par tarif croissant (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2127,7 +2127,7 @@
               }
             },
             {
-              "name": "Clients par email",
+              "name": "8.1.7 - Véhicules ville inconnue (200, vide)",
               "event": [
                 {
                   "listen": "test",
@@ -2145,63 +2145,32 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{baseUrl}}/clients/email?email=amine.trabelsi@email.com",
+                  "raw": "{{baseUrl}}/vehicules/ville?ville=VilleInexistante",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
-                    "clients",
-                    "email"
+                    "vehicules",
+                    "ville"
                   ],
                   "query": [
                     {
-                      "key": "email",
-                      "value": "amine.trabelsi@email.com"
+                      "key": "ville",
+                      "value": "VilleInexistante"
                     }
                   ]
                 },
-                "description": "`findByEmail`"
+                "description": "Cas limite : liste vide `[]`."
               }
-            },
+            }
+          ]
+        },
+        {
+          "name": "Partie I — 8.2 Réservations (Exercice 3)",
+          "description": "",
+          "item": [
             {
-              "name": "Clients par nom contenant",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/clients/nom?nom=Trabelsi",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clients",
-                    "nom"
-                  ],
-                  "query": [
-                    {
-                      "key": "nom",
-                      "value": "Trabelsi"
-                    }
-                  ]
-                },
-                "description": "`findByNomContaining`"
-              }
-            },
-            {
-              "name": "Réservations par client",
+              "name": "8.2.1 - Réservations d'un client (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2233,7 +2202,48 @@
               }
             },
             {
-              "name": "Réservations par statut",
+              "name": "8.2.2 - Réservations par période (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservations/periode?debut=2026-01-01&fin=2026-12-31",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservations",
+                    "periode"
+                  ],
+                  "query": [
+                    {
+                      "key": "debut",
+                      "value": "2026-01-01"
+                    },
+                    {
+                      "key": "fin",
+                      "value": "2026-12-31"
+                    }
+                  ]
+                },
+                "description": "`findByDateDebutBetween`"
+              }
+            },
+            {
+              "name": "8.2.3 - Réservations par statut (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2270,7 +2280,387 @@
               }
             },
             {
-              "name": "Employés par nom contenant",
+              "name": "8.2.4 - Réservations après une date (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservations/apres-date?date=2026-01-01",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservations",
+                    "apres-date"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "2026-01-01"
+                    }
+                  ]
+                },
+                "description": "`findByDateFinAfter`"
+              }
+            },
+            {
+              "name": "8.2.5 - Réservations par statut et agence (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservations/agence/{{agenceId}}/statut/CONFIRMEE",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservations",
+                    "agence",
+                    "{{agenceId}}",
+                    "statut",
+                    "CONFIRMEE"
+                  ]
+                },
+                "description": "`findByStatutAndVehiculeAgenceIdAgence`"
+              }
+            },
+            {
+              "name": "8.2.6 - Existe réservation véhicule et statut (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservations/vehicule/{{vehiculeId}}/exists-statut?statut=CONFIRMEE",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservations",
+                    "vehicule",
+                    "{{vehiculeId}}",
+                    "exists-statut"
+                  ],
+                  "query": [
+                    {
+                      "key": "statut",
+                      "value": "CONFIRMEE"
+                    }
+                  ]
+                },
+                "description": "`existsByVehicule_IdVehiculeAndStatut`"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Partie I — 8.3 Agences (Exercice 5)",
+          "description": "",
+          "item": [
+            {
+              "name": "8.3.1 - Créer agence unique (201)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 201', function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "if (pm.response.code === 201) {",
+                      "    var json = pm.response.json();",
+                      "    if (json.id) pm.collectionVariables.set('agenceId', json.id);",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/agences",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "agences"
+                  ]
+                },
+                "description": "Crée une agence unique pour tester `findByVille`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nom\": \"Agence Unique A8\",\n    \"ville\": \"VilleA8Unique\",\n    \"adresse\": \"Rue 1\",\n    \"telephone\": \"+21671000999\"\n}"
+                }
+              }
+            },
+            {
+              "name": "8.3.2 - Agence par ville (findByVille) (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/agences/ville?ville=VilleA8Unique",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "agences",
+                    "ville"
+                  ],
+                  "query": [
+                    {
+                      "key": "ville",
+                      "value": "VilleA8Unique"
+                    }
+                  ]
+                },
+                "description": "`findByVille`"
+              }
+            },
+            {
+              "name": "8.3.3 - Agence par nom (findByNomContaining) (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/agences/nom?nom=Unique A8",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "agences",
+                    "nom"
+                  ],
+                  "query": [
+                    {
+                      "key": "nom",
+                      "value": "Unique A8"
+                    }
+                  ]
+                },
+                "description": "`findByNomContaining`"
+              }
+            },
+            {
+              "name": "8.3.4 - Agence ville inconnue (404)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 404', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/agences/ville?ville=VilleInconnueXYZ",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "agences",
+                    "ville"
+                  ],
+                  "query": [
+                    {
+                      "key": "ville",
+                      "value": "VilleInconnueXYZ"
+                    }
+                  ]
+                },
+                "description": "Cas limite : retourne 404."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Partie I — 8.4 Employés (Exercice 4)",
+          "description": "",
+          "item": [
+            {
+              "name": "8.4.1 - Affecter l'employé à l'agence (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employes/{{employeId}}/affecter-agence/{{agenceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employes",
+                    "{{employeId}}",
+                    "affecter-agence",
+                    "{{agenceId}}"
+                  ]
+                },
+                "description": "Associe l'employé à `{{agenceId}}`."
+              }
+            },
+            {
+              "name": "8.4.2 - Employés par nom d'agence (findByAgenceNom) (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employes/agence-nom?nomAgence=Agence Unique A8",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employes",
+                    "agence-nom"
+                  ],
+                  "query": [
+                    {
+                      "key": "nomAgence",
+                      "value": "Agence Unique A8"
+                    }
+                  ]
+                },
+                "description": "`findByAgenceNom`"
+              }
+            },
+            {
+              "name": "8.4.3 - Employés par agence et rôle (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employes/agence/{{agenceId}}/role/AGENT",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employes",
+                    "agence",
+                    "{{agenceId}}",
+                    "role",
+                    "AGENT"
+                  ]
+                },
+                "description": "`findByAgence_IdAgenceAndRole`"
+              }
+            },
+            {
+              "name": "8.4.4 - Employés par nom (findByNomContaining) (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2307,7 +2697,7 @@
               }
             },
             {
-              "name": "Agences par ville",
+              "name": "8.4.5 - Employés d'une agence inconnue (200, vide)",
               "event": [
                 {
                   "listen": "test",
@@ -2325,26 +2715,223 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{baseUrl}}/agences/ville?ville=Tunis",
+                  "raw": "{{baseUrl}}/employes/agence-nom?nomAgence=AgenceInconnueXYZ",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
-                    "agences",
-                    "ville"
+                    "employes",
+                    "agence-nom"
                   ],
                   "query": [
                     {
-                      "key": "ville",
-                      "value": "Tunis"
+                      "key": "nomAgence",
+                      "value": "AgenceInconnueXYZ"
                     }
                   ]
                 },
-                "description": "`findByVille`"
+                "description": "Cas limite : liste vide `[]`."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Partie I — 8.5 Clients (Exercice 2)",
+          "description": "",
+          "item": [
+            {
+              "name": "8.5.1 - Client par email (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clients/email?email=amine.trabelsi@email.com",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients",
+                    "email"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "amine.trabelsi@email.com"
+                    }
+                  ]
+                },
+                "description": "`findByEmail`"
               }
             },
             {
-              "name": "Paiements par contrat",
+              "name": "8.5.2 - Client par numéro de permis (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clients/permis?numPermis=B1234567",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients",
+                    "permis"
+                  ],
+                  "query": [
+                    {
+                      "key": "numPermis",
+                      "value": "B1234567"
+                    }
+                  ]
+                },
+                "description": "`findByNumPermis`"
+              }
+            },
+            {
+              "name": "8.5.3 - Clients par nom contenant (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clients/nom?nom=Trabelsi",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients",
+                    "nom"
+                  ],
+                  "query": [
+                    {
+                      "key": "nom",
+                      "value": "Trabelsi"
+                    }
+                  ]
+                },
+                "description": "`findByNomContaining`"
+              }
+            },
+            {
+              "name": "8.5.4 - Existe client par email (200)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clients/exists-email?email=amine.trabelsi@email.com",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients",
+                    "exists-email"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "amine.trabelsi@email.com"
+                    }
+                  ]
+                },
+                "description": "`existsByEmail`"
+              }
+            },
+            {
+              "name": "8.5.5 - Client email inconnu (404)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 404', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clients/email?email=inconnu@nope.com",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients",
+                    "email"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "inconnu@nope.com"
+                    }
+                  ]
+                },
+                "description": "Cas limite : 404."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Partie I — 8.6 Paiements (Exercice 6)",
+          "description": "",
+          "item": [
+            {
+              "name": "8.6.1 - Paiements par contrat (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2376,7 +2963,7 @@
               }
             },
             {
-              "name": "Contrats valides",
+              "name": "8.6.2 - Paiements par période (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2394,26 +2981,30 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{baseUrl}}/contrats/valides?valide=true",
+                  "raw": "{{baseUrl}}/paiements/periode?debut=2026-01-01&fin=2026-12-31",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
-                    "contrats",
-                    "valides"
+                    "paiements",
+                    "periode"
                   ],
                   "query": [
                     {
-                      "key": "valide",
-                      "value": "true"
+                      "key": "debut",
+                      "value": "2026-01-01"
+                    },
+                    {
+                      "key": "fin",
+                      "value": "2026-12-31"
                     }
                   ]
                 },
-                "description": "`findByValide`"
+                "description": "`findByDatePaiementBetween`"
               }
             },
             {
-              "name": "Maintenances par véhicule",
+              "name": "8.6.3 - Paiements contrat inconnu (200, vide)",
               "event": [
                 {
                   "listen": "test",
@@ -2431,27 +3022,27 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{baseUrl}}/maintenances/vehicule/{{vehiculeId}}",
+                  "raw": "{{baseUrl}}/paiements/contrat/99999",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
-                    "maintenances",
-                    "vehicule",
-                    "{{vehiculeId}}"
+                    "paiements",
+                    "contrat",
+                    "99999"
                   ]
                 },
-                "description": "`findByVehicule_IdVehicule`"
+                "description": "Cas limite : liste vide `[]`."
               }
             }
           ]
         },
         {
-          "name": "2. Partie II — JPQL & Stats (Exercices 7 à 9 du TP)",
+          "name": "Partie II — JPQL et Agrégations DTO (Exercices 7 à 9)",
           "description": "",
           "item": [
             {
-              "name": "Ex 7.1 — Véhicules disponibles (JPQL période)",
+              "name": "8.7.1 - Véhicules disponibles sur période (JPQL) (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2500,7 +3091,7 @@
               }
             },
             {
-              "name": "Ex 7.2 — Véhicules à libérer (JPQL)",
+              "name": "8.7.2 - Véhicules à libérer (JPQL) (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2531,7 +3122,7 @@
               }
             },
             {
-              "name": "Ex 8.1 — Top 5 Clients (JPQL + TopClientDTO)",
+              "name": "8.8.1 - Top 5 Clients (JPQL + TopClientDTO) (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2568,7 +3159,7 @@
               }
             },
             {
-              "name": "Ex 9.1 — Chiffre d'affaires par agence (JPQL + DTO)",
+              "name": "8.9.1 - Chiffre d'affaires par agence (JPQL + DTO) (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2599,7 +3190,7 @@
               }
             },
             {
-              "name": "Ex 9.2 — Contrats à échéance proche (JPQL)",
+              "name": "8.9.2 - Contrats à échéance proche (JPQL) (200)",
               "event": [
                 {
                   "listen": "test",
@@ -2638,7 +3229,7 @@
           ]
         },
         {
-          "name": "3. JPQL & Stats — Toutes les autres entités",
+          "name": "Partie II — JPQL & Stats (Autres entités)",
           "description": "",
           "item": [
             {
@@ -2776,40 +3367,6 @@
                   ]
                 },
                 "description": "`rechercherClients`"
-              }
-            },
-            {
-              "name": "Employés — Par agence & rôle (JPQL)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/employes/agence/{{agenceId}}/role/AGENT",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes",
-                    "agence",
-                    "{{agenceId}}",
-                    "role",
-                    "AGENT"
-                  ]
-                },
-                "description": "`rechercherParAgenceEtRole`"
               }
             },
             {
@@ -3049,7 +3606,7 @@
       "description": "Déclenchement manuel des traitements planifiés (vérifier la console Run d'IntelliJ).",
       "item": [
         {
-          "name": "POST — Détection contrats à échéance",
+          "name": "9.1 - Détection des échéances de contrats (07h00) (200)",
           "event": [
             {
               "listen": "test",
@@ -3081,7 +3638,7 @@
           }
         },
         {
-          "name": "POST — Libération automatique des véhicules",
+          "name": "9.2 - Libération automatique des véhicules (01h00) (200)",
           "event": [
             {
               "listen": "test",
@@ -3119,7 +3676,7 @@
       "description": "Appels REST déclenchant LoggingAspect, PerformanceAspect et ExceptionHandlingAspect.",
       "item": [
         {
-          "name": "GET — LoggingAspect (appel service normal)",
+          "name": "10.1 - LoggingAspect (appel service normal) (200)",
           "event": [
             {
               "listen": "test",
@@ -3150,7 +3707,7 @@
           }
         },
         {
-          "name": "GET — PerformanceAspect (alerte > 1000 ms)",
+          "name": "10.2 - PerformanceAspect (alerte > 1000 ms) (200)",
           "event": [
             {
               "listen": "test",
@@ -3181,7 +3738,7 @@
           }
         },
         {
-          "name": "GET — ExceptionHandlingAspect (@AfterThrowing)",
+          "name": "10.3 - ExceptionHandlingAspect (@AfterThrowing) (500)",
           "event": [
             {
               "listen": "test",
