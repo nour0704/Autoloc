@@ -48,4 +48,6 @@ public interface IVehiculeService {
     List<VehiculeDTO> findByTarifLessThan(BigDecimal tarif);
     List<VehiculeDTO> findByTarifGreaterThan(BigDecimal tarif);
     List<VehiculeDTO> findAllOrderByTarifAsc();
+
+    long testerPerformanceAOP();
 }

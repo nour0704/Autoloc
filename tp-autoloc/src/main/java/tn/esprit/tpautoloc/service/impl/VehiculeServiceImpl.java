@@ -214,4 +214,14 @@ public class VehiculeServiceImpl implements IVehiculeService {
                 .map(vehiculeMapper::toDto)
                 .toList();
     }
+
+    @Override
+    public long testerPerformanceAOP() {
+        long debut = System.nanoTime();
+        long compteur = 0;
+        while (System.nanoTime() - debut < 1_500_000_000L) {
+            compteur++;
+        }
+        return compteur;
+    }
 }

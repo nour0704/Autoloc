@@ -30,4 +30,6 @@ public interface IAgenceService {
     List<AgenceStatsDTO> statistiquesAgences();
     AgenceDTO findByVille(String ville);
     AgenceDTO findByNomContaining(String nom);
+
+    void testerExceptionAOP();
 }

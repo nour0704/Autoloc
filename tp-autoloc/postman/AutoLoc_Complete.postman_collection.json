@@ -4174,6 +4174,187 @@
           ]
         }
       ]
+    },
+    {
+      "name": "10. Atelier 9 — Spring Scheduler (Traitements Automatiques)",
+      "description": "Déclenchement manuel des deux schedulers via `SchedulerTestController` (vérifier les logs Spring Boot et la BD).",
+      "item": [
+        {
+          "name": "1. Déclenchement Scheduler",
+          "description": "Appels POST vers `/test/scheduler/*`.",
+          "item": [
+            {
+              "name": "POST - Tester alerte contrats à échéance",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/test/scheduler/contrats-echeance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "test",
+                    "scheduler",
+                    "contrats-echeance"
+                  ]
+                },
+                "description": "Déclenche `ContratEcheanceScheduler.alerterContratsAEcheance()` (seuil `AgenceGlobalConfig` = 48h).\n- **Logs attendus** : `[ALERTE ECHEANCE]` et `[SCHEDULER] X contrat(s) detecte(s)`."
+              }
+            },
+            {
+              "name": "POST - Tester libération automatique des véhicules",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/test/scheduler/liberation-vehicules",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "test",
+                    "scheduler",
+                    "liberation-vehicules"
+                  ]
+                },
+                "description": "Déclenche `VehiculeReleaseScheduler.libererVehicules()` : passe les véhicules sans autre réservation active à `DISPONIBLE` et les réservations confirmées dépassées à `TERMINEE`.\n- **Logs attendus** : `[SCHEDULER] Vehicule ... libere`."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "11. Atelier 10 — Spring AOP (Logs, Performance & Exceptions)",
+      "description": "Vérification des 3 aspects (`LoggingAspect`, `PerformanceAspect`, `ExceptionHandlingAspect`) dans les logs Spring Boot.",
+      "item": [
+        {
+          "name": "1. Tests Aspects AOP",
+          "description": "Appels REST passant par les services interceptés par AOP.",
+          "item": [
+            {
+              "name": "GET - [LoggingAspect] Journalisation appel service",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/vehicules/{{vehiculeId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "vehicules",
+                    "{{vehiculeId}}"
+                  ]
+                },
+                "description": "Vérifier dans la console : `Appel de obtenirParId avec les paramètres : [...]`, `Fin d'exécution de ...` et `Temps d'exécution`."
+              }
+            },
+            {
+              "name": "GET - [PerformanceAspect] Alerte > 1000 ms",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/vehicules/test-performance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "vehicules",
+                    "test-performance"
+                  ]
+                },
+                "description": "Exécute une boucle de ~1.5s dans `VehiculeServiceImpl.testerPerformanceAOP()`.\n- **Logs attendus** : `ALERTE PERFORMANCE : testerPerformanceAOP a dépassé 1000 ms`."
+              }
+            },
+            {
+              "name": "GET - [ExceptionHandlingAspect] Interception @AfterThrowing",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 500', function () {",
+                      "    pm.response.to.have.status(500);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/agences/test-exception",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "agences",
+                    "test-exception"
+                  ]
+                },
+                "description": "Déclenche volontairement une `IllegalStateException` dans `AgenceServiceImpl.testerExceptionAOP()`.\n- **Attendu** : HTTP `500` + log `[ERROR] Exception dans la méthode testerExceptionAOP`."
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "variable": [

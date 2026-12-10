@@ -189,4 +189,11 @@ public class VehiculeController {
     public ResponseEntity<List<VehiculeDTO>> findAllOrderByTarifAsc() {
         return ResponseEntity.ok(vehiculeService.findAllOrderByTarifAsc());
     }
+
+    @Operation(summary = "Tester l'aspect PerformanceAspect (Atelier 10)")
+    @GetMapping("/test-performance")
+    public ResponseEntity<String> testerPerformanceAOP() {
+        long iterations = vehiculeService.testerPerformanceAOP();
+        return ResponseEntity.ok("Test terminé. Nombre d'itérations : " + iterations);
+    }
 }

@@ -58,6 +58,12 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- Spring AOP / AspectJ (Atelier 10) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aspectj</artifactId>
+        </dependency>
+
         <!-- SpringDoc OpenAPI / Swagger UI (Atelier 5) -->
         <dependency>
             <groupId>org.springdoc</groupId>

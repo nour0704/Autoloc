@@ -98,4 +98,11 @@ public class AgenceController {
     public ResponseEntity<AgenceDTO> findByNomContaining(@RequestParam String nom) {
         return ResponseEntity.ok(agenceService.findByNomContaining(nom));
     }
+
+    @Operation(summary = "Tester l'aspect ExceptionHandlingAspect (Atelier 10)")
+    @GetMapping("/test-exception")
+    public ResponseEntity<Void> testerExceptionAOP() {
+        agenceService.testerExceptionAOP();
+        return ResponseEntity.noContent().build();
+    }
 }

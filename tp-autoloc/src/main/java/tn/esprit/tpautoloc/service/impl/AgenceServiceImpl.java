@@ -114,4 +114,9 @@ public class AgenceServiceImpl implements IAgenceService {
                 .map(agenceMapper::toDto)
                 .orElseThrow(() -> new ResourceNotFoundException("Agence introuvable contenant : " + nom));
     }
+
+    @Override
+    public void testerExceptionAOP() {
+        throw new IllegalStateException("Exception volontaire pour tester ExceptionHandlingAspect");
+    }
 }
