@@ -1,21 +1,21 @@
 {
   "info": {
-    "_postman_id": "autoloc-complete-organized-v4",
-    "name": "AutoLoc - Collection Complète Organisée (Ateliers 5, 6, 7 & 8)",
-    "description": "Collection Postman structurée uniformément par entité et par atelier pour la soutenance.\n\n### Structure identique dans chaque entité (01 à 09) :\n- **1. CRUD (Ateliers 6 & 7)** : Lister, Consulter par ID, Créer (DTO), Modifier (DTO), Supprimer\n- **2. Validation & Erreurs (Ateliers 6 & 7)** : Bean Validation (`400`), Validateur personnalisé (`400`), Ressource introuvable (`404`)\n- **3. Affectation / Désaffectation (Atelier 7)** : *(uniquement Véhicule & Employé)*\n- **4. Query Methods, JPQL & Stats (Atelier 8)** : Méthodes dérivées, `@Query` JPQL et projections DTO `record`\n\n### Configuration :\n- Serveur : `http://localhost:8081/api`\n- Swagger UI : `http://localhost:8081/api/swagger-ui/index.html`\n- Sélectionner **No Environment** dans Postman.",
+    "_postman_id": "autoloc-validation-by-atelier-v5",
+    "name": "AutoLoc — Soutenance (Organisée par Atelier 6 à 10)",
+    "description": "Collection organisée **par Atelier** pour trouver chaque fonctionnalité en 1 clic pendant la validation.\n\n- **01. Atelier 6** : CRUD REST (DTOs)\n- **02. Atelier 7** : Affectation/Désaffectation, Bean Validation, ReservationRequestValidator & 404\n- **03. Atelier 8** : Query Methods, JPQL & Statistiques DTO\n- **04. Atelier 9** : Spring Scheduler\n- **05. Atelier 10** : Spring AOP\n\n**Config** : Sélectionner **No Environment** (`baseUrl = http://localhost:8081/api`).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "01. Agences",
-      "description": "Gestion des agences (`AgenceDTO`, `AgenceStatsDTO`).",
+      "name": "01. Atelier 6 — CRUD REST (Toutes les entités)",
+      "description": "Opérations CRUD de base exposées via DTOs.",
       "item": [
         {
-          "name": "1. CRUD",
-          "description": "Opérations CRUD standard sur `/agences`.",
+          "name": "Agences",
+          "description": "",
           "item": [
             {
-              "name": "GET - Lister toutes les agences",
+              "name": "GET Agences",
               "event": [
                 {
                   "listen": "test",
@@ -41,42 +41,11 @@
                     "agences"
                   ]
                 },
-                "description": "Retourne `List<AgenceDTO>`."
+                "description": "Lister toutes les agences."
               }
             },
             {
-              "name": "GET - Consulter une agence par ID",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/agences/{{agenceId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "agences",
-                    "{{agenceId}}"
-                  ]
-                },
-                "description": "Retourne `AgenceDTO`."
-              }
-            },
-            {
-              "name": "POST - Créer une agence",
+              "name": "POST Agence",
               "event": [
                 {
                   "listen": "test",
@@ -111,15 +80,15 @@
                     "agences"
                   ]
                 },
-                "description": "Crée une agence et sauvegarde `{{agenceId}}`.",
+                "description": "Créer une agence.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \"nom\": \"Agence Lac 2\",\n    \"ville\": \"Tunis\",\n    \"adresse\": \"Les Berges du Lac 2\",\n    \"telephone\": \"+216 71 000 111\"\n}"
+                  "raw": "{\n    \"nom\": \"Agence Lac 2\",\n    \"ville\": \"Tunis\",\n    \"adresse\": \"Berges du Lac\",\n    \"telephone\": \"+21671000111\"\n}"
                 }
               }
             },
             {
-              "name": "PUT - Modifier une agence",
+              "name": "PUT Agence",
               "event": [
                 {
                   "listen": "test",
@@ -151,15 +120,15 @@
                     "{{agenceId}}"
                   ]
                 },
-                "description": "Met à jour l'agence.",
+                "description": "Modifier l'agence.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \"nom\": \"Agence Lac 2 Modifiée\",\n    \"ville\": \"Tunis\",\n    \"adresse\": \"Avenue Principale\",\n    \"telephone\": \"+216 71 000 222\"\n}"
+                  "raw": "{\n    \"nom\": \"Agence Lac 2 Modifiée\",\n    \"ville\": \"Tunis\",\n    \"adresse\": \"Lac 2\",\n    \"telephone\": \"+21671000222\"\n}"
                 }
               }
             },
             {
-              "name": "DELETE - Supprimer une agence",
+              "name": "DELETE Agence",
               "event": [
                 {
                   "listen": "test",
@@ -186,247 +155,17 @@
                     "{{agenceId}}"
                   ]
                 },
-                "description": "Supprime l'agence."
+                "description": "Supprimer l'agence."
               }
             }
           ]
         },
         {
-          "name": "2. Validation & Erreurs (400 / 404)",
-          "description": "Tests Bean Validation et `GlobalExceptionHandler`.",
+          "name": "Véhicules",
+          "description": "",
           "item": [
             {
-              "name": "POST - [400] Agence nom vide (@NotBlank)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 400', function () {",
-                      "    pm.response.to.have.status(400);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/agences",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "agences"
-                  ]
-                },
-                "description": "Rejeté car `nom` est vide.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"nom\": \"\",\n    \"ville\": \"Tunis\"\n}"
-                }
-              }
-            },
-            {
-              "name": "GET - [404] Agence inexistante",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 404', function () {",
-                      "    pm.response.to.have.status(404);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/agences/99999",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "agences",
-                    "99999"
-                  ]
-                },
-                "description": "Retourne `404 Not Found`."
-              }
-            }
-          ]
-        },
-        {
-          "name": "3. Query Methods, JPQL & Stats (Atelier 8)",
-          "description": "Recherches dérivées, JPQL et statistiques sur `Agence`.",
-          "item": [
-            {
-              "name": "GET - [Query Method] Par ville",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/agences/ville?ville=Tunis",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "agences",
-                    "ville"
-                  ],
-                  "query": [
-                    {
-                      "key": "ville",
-                      "value": "Tunis"
-                    }
-                  ]
-                },
-                "description": "`findByVille`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Par nom contenant",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/agences/nom?nom=Lac",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "agences",
-                    "nom"
-                  ],
-                  "query": [
-                    {
-                      "key": "nom",
-                      "value": "Lac"
-                    }
-                  ]
-                },
-                "description": "`findByNomContaining`."
-              }
-            },
-            {
-              "name": "GET - [JPQL] Recherche par mot-clé",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/agences/recherche?keyword=Tunis",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "agences",
-                    "recherche"
-                  ],
-                  "query": [
-                    {
-                      "key": "keyword",
-                      "value": "Tunis"
-                    }
-                  ]
-                },
-                "description": "`@Query` sur `nom` et `ville`."
-              }
-            },
-            {
-              "name": "GET - [JPQL Stats] Statistiques par agence",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/agences/stats",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "agences",
-                    "stats"
-                  ]
-                },
-                "description": "`COUNT(DISTINCT v)`, `COUNT(DISTINCT e)` -> `AgenceStatsDTO`."
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "02. Véhicules",
-      "description": "Gestion du parc (`VehiculeDTO`, `VehiculeStatutStatsDTO`).",
-      "item": [
-        {
-          "name": "1. CRUD",
-          "description": "Opérations CRUD standard sur `/vehicules`.",
-          "item": [
-            {
-              "name": "GET - Lister tous les véhicules",
+              "name": "GET Véhicules",
               "event": [
                 {
                   "listen": "test",
@@ -452,42 +191,11 @@
                     "vehicules"
                   ]
                 },
-                "description": "Retourne `List<VehiculeDTO>`."
+                "description": "Lister tous les véhicules."
               }
             },
             {
-              "name": "GET - Consulter un véhicule par ID",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/vehicules/{{vehiculeId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "vehicules",
-                    "{{vehiculeId}}"
-                  ]
-                },
-                "description": "Retourne `VehiculeDTO`."
-              }
-            },
-            {
-              "name": "POST - Créer un véhicule",
+              "name": "POST Véhicule",
               "event": [
                 {
                   "listen": "test",
@@ -522,7 +230,7 @@
                     "vehicules"
                   ]
                 },
-                "description": "Crée un véhicule et sauvegarde `{{vehiculeId}}`.",
+                "description": "Créer un véhicule.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n    \"immatriculation\": \"250-TN-8888\",\n    \"marque\": \"BMW\",\n    \"modele\": \"320i\",\n    \"categorie\": \"BERLINE\",\n    \"tarifJournalier\": 180.0,\n    \"statut\": \"DISPONIBLE\"\n}"
@@ -530,7 +238,7 @@
               }
             },
             {
-              "name": "PUT - Modifier un véhicule",
+              "name": "PUT Véhicule",
               "event": [
                 {
                   "listen": "test",
@@ -562,7 +270,7 @@
                     "{{vehiculeId}}"
                   ]
                 },
-                "description": "Met à jour le véhicule.",
+                "description": "Modifier le véhicule.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n    \"immatriculation\": \"250-TN-8888\",\n    \"marque\": \"BMW\",\n    \"modele\": \"320d\",\n    \"categorie\": \"BERLINE\",\n    \"tarifJournalier\": 195.0,\n    \"statut\": \"DISPONIBLE\"\n}"
@@ -570,7 +278,7 @@
               }
             },
             {
-              "name": "DELETE - Supprimer un véhicule",
+              "name": "DELETE Véhicule",
               "event": [
                 {
                   "listen": "test",
@@ -597,17 +305,1173 @@
                     "{{vehiculeId}}"
                   ]
                 },
-                "description": "Supprime le véhicule."
+                "description": "Supprimer le véhicule."
               }
             }
           ]
         },
         {
-          "name": "2. Validation & Erreurs (400 / 404)",
-          "description": "Tests Bean Validation et `GlobalExceptionHandler`.",
+          "name": "Employés",
+          "description": "",
           "item": [
             {
-              "name": "POST - [400] Sans immatriculation (@NotBlank)",
+              "name": "GET Employés",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employes"
+                  ]
+                },
+                "description": "Lister tous les employés."
+              }
+            },
+            {
+              "name": "POST Employé",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 201', function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "if (pm.response.code === 201) {",
+                      "    var json = pm.response.json();",
+                      "    if (json.id) pm.collectionVariables.set('employeId', json.id);",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/employes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employes"
+                  ]
+                },
+                "description": "Créer un employé.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nom\": \"Ben Ali\",\n    \"prenom\": \"Sami\",\n    \"role\": \"AGENT\"\n}"
+                }
+              }
+            },
+            {
+              "name": "PUT Employé",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/employes/{{employeId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employes",
+                    "{{employeId}}"
+                  ]
+                },
+                "description": "Modifier l'employé.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nom\": \"Ben Ali\",\n    \"prenom\": \"Sami\",\n    \"role\": \"MANAGER\"\n}"
+                }
+              }
+            },
+            {
+              "name": "DELETE Employé",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 204', function () {",
+                      "    pm.response.to.have.status(204);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employes/{{employeId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employes",
+                    "{{employeId}}"
+                  ]
+                },
+                "description": "Supprimer l'employé."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Clients",
+          "description": "",
+          "item": [
+            {
+              "name": "GET Clients",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clients",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients"
+                  ]
+                },
+                "description": "Lister tous les clients."
+              }
+            },
+            {
+              "name": "POST Client",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 201', function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "if (pm.response.code === 201) {",
+                      "    var json = pm.response.json();",
+                      "    if (json.id) pm.collectionVariables.set('clientId', json.id);",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/clients",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients"
+                  ]
+                },
+                "description": "Créer un client.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nom\": \"Trabelsi\",\n    \"prenom\": \"Amine\",\n    \"email\": \"amine.trabelsi@email.com\",\n    \"telephone\": \"+21620123456\",\n    \"numPermis\": \"B1234567\"\n}"
+                }
+              }
+            },
+            {
+              "name": "PUT Client",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/clients/{{clientId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients",
+                    "{{clientId}}"
+                  ]
+                },
+                "description": "Modifier le client.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nom\": \"Trabelsi\",\n    \"prenom\": \"Amine\",\n    \"email\": \"amine.trabelsi@email.com\",\n    \"telephone\": \"+21622999888\",\n    \"numPermis\": \"B1234567\"\n}"
+                }
+              }
+            },
+            {
+              "name": "DELETE Client",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 204', function () {",
+                      "    pm.response.to.have.status(204);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clients/{{clientId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients",
+                    "{{clientId}}"
+                  ]
+                },
+                "description": "Supprimer le client."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Réservations",
+          "description": "",
+          "item": [
+            {
+              "name": "GET Réservations",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservations"
+                  ]
+                },
+                "description": "Lister toutes les réservations."
+              }
+            },
+            {
+              "name": "POST Réservation",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 201', function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "if (pm.response.code === 201) {",
+                      "    var json = pm.response.json();",
+                      "    if (json.id) pm.collectionVariables.set('reservationId', json.id);",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservations"
+                  ]
+                },
+                "description": "Créer une réservation.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"clientId\": 1,\n    \"vehiculeId\": 1,\n    \"dateDebut\": \"2026-12-12\",\n    \"dateFin\": \"2026-12-16\"\n}"
+                }
+              }
+            },
+            {
+              "name": "PUT Réservation",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservations/{{reservationId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservations",
+                    "{{reservationId}}"
+                  ]
+                },
+                "description": "Modifier la réservation.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"clientId\": 1,\n    \"vehiculeId\": 1,\n    \"dateDebut\": \"2026-12-13\",\n    \"dateFin\": \"2026-12-18\"\n}"
+                }
+              }
+            },
+            {
+              "name": "DELETE Réservation",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 204', function () {",
+                      "    pm.response.to.have.status(204);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservations/{{reservationId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservations",
+                    "{{reservationId}}"
+                  ]
+                },
+                "description": "Supprimer la réservation."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Contrats",
+          "description": "",
+          "item": [
+            {
+              "name": "GET Contrats",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/contrats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "contrats"
+                  ]
+                },
+                "description": "Lister tous les contrats."
+              }
+            },
+            {
+              "name": "POST Contrat",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 201', function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "if (pm.response.code === 201) {",
+                      "    var json = pm.response.json();",
+                      "    if (json.id) pm.collectionVariables.set('contratId', json.id);",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/contrats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "contrats"
+                  ]
+                },
+                "description": "Créer un contrat.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"dateSignature\": \"2026-12-10\",\n    \"montantTotal\": 540.0,\n    \"valide\": true\n}"
+                }
+              }
+            },
+            {
+              "name": "PUT Contrat",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/contrats/{{contratId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "contrats",
+                    "{{contratId}}"
+                  ]
+                },
+                "description": "Modifier le contrat.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"dateSignature\": \"2026-12-10\",\n    \"montantTotal\": 600.0,\n    \"valide\": true\n}"
+                }
+              }
+            },
+            {
+              "name": "DELETE Contrat",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 204', function () {",
+                      "    pm.response.to.have.status(204);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/contrats/{{contratId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "contrats",
+                    "{{contratId}}"
+                  ]
+                },
+                "description": "Supprimer le contrat."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Paiements",
+          "description": "",
+          "item": [
+            {
+              "name": "GET Paiements",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/paiements",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "paiements"
+                  ]
+                },
+                "description": "Lister tous les paiements."
+              }
+            },
+            {
+              "name": "POST Paiement",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 201', function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/paiements",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "paiements"
+                  ]
+                },
+                "description": "Enregistrer un paiement.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"montant\": 250.0,\n    \"datePaiement\": \"2026-12-10\",\n    \"modePaiement\": \"CARTE\",\n    \"contratId\": 1\n}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Équipements",
+          "description": "",
+          "item": [
+            {
+              "name": "GET Équipements",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/equipements",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "equipements"
+                  ]
+                },
+                "description": "Lister tous les équipements."
+              }
+            },
+            {
+              "name": "POST Équipement",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 201', function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "if (pm.response.code === 201) {",
+                      "    var json = pm.response.json();",
+                      "    if (json.id) pm.collectionVariables.set('equipementId', json.id);",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/equipements",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "equipements"
+                  ]
+                },
+                "description": "Créer un équipement.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"libelle\": \"GPS Intégré\"\n}"
+                }
+              }
+            },
+            {
+              "name": "PUT Équipement",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/equipements/{{equipementId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "equipements",
+                    "{{equipementId}}"
+                  ]
+                },
+                "description": "Modifier l'équipement.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"libelle\": \"GPS + Caméra\"\n}"
+                }
+              }
+            },
+            {
+              "name": "DELETE Équipement",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 204', function () {",
+                      "    pm.response.to.have.status(204);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/equipements/{{equipementId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "equipements",
+                    "{{equipementId}}"
+                  ]
+                },
+                "description": "Supprimer l'équipement."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Maintenances",
+          "description": "",
+          "item": [
+            {
+              "name": "GET Maintenances",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/maintenances",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "maintenances"
+                  ]
+                },
+                "description": "Lister toutes les maintenances."
+              }
+            },
+            {
+              "name": "POST Maintenance",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 201', function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "if (pm.response.code === 201) {",
+                      "    var json = pm.response.json();",
+                      "    if (json.id) pm.collectionVariables.set('maintenanceId', json.id);",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/maintenances",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "maintenances"
+                  ]
+                },
+                "description": "Créer une maintenance.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"dateDebut\": \"2026-12-01\",\n    \"dateFin\": \"2026-12-05\",\n    \"description\": \"Vidange\",\n    \"vehiculeId\": 1\n}"
+                }
+              }
+            },
+            {
+              "name": "PUT Maintenance",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/maintenances/{{maintenanceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "maintenances",
+                    "{{maintenanceId}}"
+                  ]
+                },
+                "description": "Modifier la maintenance.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"dateDebut\": \"2026-12-01\",\n    \"dateFin\": \"2026-12-06\",\n    \"description\": \"Révision\",\n    \"vehiculeId\": 1\n}"
+                }
+              }
+            },
+            {
+              "name": "DELETE Maintenance",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 204', function () {",
+                      "    pm.response.to.have.status(204);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/maintenances/{{maintenanceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "maintenances",
+                    "{{maintenanceId}}"
+                  ]
+                },
+                "description": "Supprimer la maintenance."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02. Atelier 7 — Affectation, Validation & Erreurs",
+      "description": "Partie 1 (Affectation/Désaffectation) & Partie 5 (Bean Validation + ReservationRequestValidator + 404).",
+      "item": [
+        {
+          "name": "1. Affectation & Désaffectation",
+          "description": "",
+          "item": [
+            {
+              "name": "PUT Affecter Véhicule à Agence",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/vehicules/{{vehiculeId}}/affecter-agence/{{agenceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "vehicules",
+                    "{{vehiculeId}}",
+                    "affecter-agence",
+                    "{{agenceId}}"
+                  ]
+                },
+                "description": "Met `agenceId` du véhicule."
+              }
+            },
+            {
+              "name": "PUT Désaffecter Véhicule",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/vehicules/{{vehiculeId}}/desaffecter-agence",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "vehicules",
+                    "{{vehiculeId}}",
+                    "desaffecter-agence"
+                  ]
+                },
+                "description": "Remet `agenceId` à `null`."
+              }
+            },
+            {
+              "name": "PUT Affecter Employé à Agence",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employes/{{employeId}}/affecter-agence/{{agenceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employes",
+                    "{{employeId}}",
+                    "affecter-agence",
+                    "{{agenceId}}"
+                  ]
+                },
+                "description": "Met `agenceId` de l'employé."
+              }
+            },
+            {
+              "name": "PUT Désaffecter Employé",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employes/{{employeId}}/desaffecter-agence",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employes",
+                    "{{employeId}}",
+                    "desaffecter-agence"
+                  ]
+                },
+                "description": "Remet `agenceId` à `null`."
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Bean Validation (400 Bad Request)",
+          "description": "",
+          "item": [
+            {
+              "name": "[400] Client email invalide",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 400', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/clients",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients"
+                  ]
+                },
+                "description": "Vérifie `@Email`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nom\": \"Dupont\",\n    \"prenom\": \"Jean\",\n    \"email\": \"mauvais-email\"\n}"
+                }
+              }
+            },
+            {
+              "name": "[400] Véhicule sans immatriculation",
               "event": [
                 {
                   "listen": "test",
@@ -638,15 +1502,300 @@
                     "vehicules"
                   ]
                 },
-                "description": "Rejeté car `immatriculation` est manquante.",
+                "description": "Vérifie `@NotBlank`.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n    \"marque\": \"Peugeot\",\n    \"modele\": \"208\",\n    \"categorie\": \"CITADINE\",\n    \"tarifJournalier\": 85.0\n}"
+                  "raw": "{\n    \"marque\": \"Peugeot\",\n    \"modele\": \"208\",\n    \"categorie\": \"CITADINE\",\n    \"tarifJournalier\": 90\n}"
                 }
               }
             },
             {
-              "name": "GET - [404] Véhicule inexistant",
+              "name": "[400] Paiement montant négatif",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 400', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/paiements",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "paiements"
+                  ]
+                },
+                "description": "Vérifie `@Positive`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"montant\": -50,\n    \"modePaiement\": \"CARTE\",\n    \"contratId\": 1\n}"
+                }
+              }
+            },
+            {
+              "name": "[400] Agence nom vide",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 400', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/agences",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "agences"
+                  ]
+                },
+                "description": "Vérifie `@NotBlank`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nom\": \"\",\n    \"ville\": \"Tunis\"\n}"
+                }
+              }
+            },
+            {
+              "name": "[400] Contrat montant négatif",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 400', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/contrats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "contrats"
+                  ]
+                },
+                "description": "Vérifie `@PositiveOrZero`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"dateSignature\": \"2026-12-10\",\n    \"montantTotal\": -100,\n    \"valide\": true\n}"
+                }
+              }
+            },
+            {
+              "name": "[400] Employé nom vide",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 400', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/employes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employes"
+                  ]
+                },
+                "description": "Vérifie `@NotBlank`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nom\": \"\",\n    \"prenom\": \"Ali\",\n    \"role\": \"AGENT\"\n}"
+                }
+              }
+            },
+            {
+              "name": "[400] Équipement libellé vide",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 400', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/equipements",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "equipements"
+                  ]
+                },
+                "description": "Vérifie `@NotBlank`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"libelle\": \"\"\n}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Custom Validator (ReservationRequestValidator)",
+          "description": "",
+          "item": [
+            {
+              "name": "[400] Réservation sans dates (@NotNull)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 400', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservations"
+                  ]
+                },
+                "description": "Dates manquantes.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"clientId\": 1,\n    \"vehiculeId\": 1\n}"
+                }
+              }
+            },
+            {
+              "name": "[400] Dates incohérentes (dateFin <= dateDebut)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 400', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservations"
+                  ]
+                },
+                "description": "Rejeté par `ReservationRequestValidator`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"clientId\": 1,\n    \"vehiculeId\": 1,\n    \"dateDebut\": \"2026-12-20\",\n    \"dateFin\": \"2026-12-15\"\n}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Erreurs 404 (GlobalExceptionHandler)",
+          "description": "",
+          "item": [
+            {
+              "name": "[404] Véhicule inexistant",
               "event": [
                 {
                   "listen": "test",
@@ -673,11 +1822,42 @@
                     "99999"
                   ]
                 },
-                "description": "Retourne `404 Not Found`."
+                "description": "Retourne 404."
               }
             },
             {
-              "name": "PUT - [404] Affecter véhicule inexistant",
+              "name": "[404] Client inexistant",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 404', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clients/99999",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients",
+                    "99999"
+                  ]
+                },
+                "description": "Retourne 404."
+              }
+            },
+            {
+              "name": "[404] Affecter véhicule inexistant",
               "event": [
                 {
                   "listen": "test",
@@ -706,88 +1886,23 @@
                     "1"
                   ]
                 },
-                "description": "Retourne `404 Not Found`."
+                "description": "Retourne 404."
               }
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "03. Atelier 8 — Query Methods & JPQL",
+      "description": "Partie I (méthodes dérivées) et Partie II (requêtes @Query JPQL + DTOs record).",
+      "item": [
         {
-          "name": "3. Affectation & Désaffectation (Atelier 7)",
-          "description": "Association `Vehicule` ↔ `Agence` côté propriétaire.",
+          "name": "1. Partie I — Query Methods",
+          "description": "",
           "item": [
             {
-              "name": "PUT - Affecter véhicule à agence",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "PUT",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/vehicules/{{vehiculeId}}/affecter-agence/{{agenceId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "vehicules",
-                    "{{vehiculeId}}",
-                    "affecter-agence",
-                    "{{agenceId}}"
-                  ]
-                },
-                "description": "Associe le véhicule à `{{agenceId}}`."
-              }
-            },
-            {
-              "name": "PUT - Désaffecter véhicule de l'agence",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "PUT",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/vehicules/{{vehiculeId}}/desaffecter-agence",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "vehicules",
-                    "{{vehiculeId}}",
-                    "desaffecter-agence"
-                  ]
-                },
-                "description": "Met `agence` à `null`."
-              }
-            }
-          ]
-        },
-        {
-          "name": "4. Query Methods, JPQL & Stats (Atelier 8)",
-          "description": "Toutes les recherches et stats sur `Vehicule`.",
-          "item": [
-            {
-              "name": "GET - [Query Method] Par ville d'agence",
+              "name": "Véhicules par ville",
               "event": [
                 {
                   "listen": "test",
@@ -820,11 +1935,11 @@
                     }
                   ]
                 },
-                "description": "`findByAgenceVille`."
+                "description": "`findByAgenceVille`"
               }
             },
             {
-              "name": "GET - [Query Method] Par ville et catégorie",
+              "name": "Véhicules par ville & catégorie",
               "event": [
                 {
                   "listen": "test",
@@ -861,11 +1976,11 @@
                     }
                   ]
                 },
-                "description": "`findByAgence_VilleAndCategorie`."
+                "description": "`findByAgence_VilleAndCategorie`"
               }
             },
             {
-              "name": "GET - [Query Method] Par statut paginé",
+              "name": "Véhicules par statut paginé",
               "event": [
                 {
                   "listen": "test",
@@ -906,11 +2021,11 @@
                     }
                   ]
                 },
-                "description": "`findByStatut(..., Pageable)`."
+                "description": "`findByStatut(..., Pageable)`"
               }
             },
             {
-              "name": "GET - [Query Method] Par statut et agence",
+              "name": "Véhicules par statut & agence",
               "event": [
                 {
                   "listen": "test",
@@ -940,49 +2055,11 @@
                     "DISPONIBLE"
                   ]
                 },
-                "description": "`findByStatutAndAgence_IdAgence`."
+                "description": "`findByStatutAndAgence_IdAgence`"
               }
             },
             {
-              "name": "GET - [Query Method] Vérifier statut (exists)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/vehicules/{{vehiculeId}}/exists-statut?statut=DISPONIBLE",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "vehicules",
-                    "{{vehiculeId}}",
-                    "exists-statut"
-                  ],
-                  "query": [
-                    {
-                      "key": "statut",
-                      "value": "DISPONIBLE"
-                    }
-                  ]
-                },
-                "description": "`existsByIdVehiculeAndStatut`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Compter par statut",
+              "name": "Véhicules compter par statut",
               "event": [
                 {
                   "listen": "test",
@@ -1015,85 +2092,11 @@
                     }
                   ]
                 },
-                "description": "`countByStatut`."
+                "description": "`countByStatut`"
               }
             },
             {
-              "name": "GET - [Query Method] Tarif inférieur à",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/vehicules/tarif-max?tarif=150",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "vehicules",
-                    "tarif-max"
-                  ],
-                  "query": [
-                    {
-                      "key": "tarif",
-                      "value": "150"
-                    }
-                  ]
-                },
-                "description": "`findByTarifJournalierLessThan`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Tarif supérieur à",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/vehicules/tarif-min?tarif=100",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "vehicules",
-                    "tarif-min"
-                  ],
-                  "query": [
-                    {
-                      "key": "tarif",
-                      "value": "100"
-                    }
-                  ]
-                },
-                "description": "`findByTarifJournalierGreaterThan`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Triés par tarif croissant",
+              "name": "Véhicules triés par tarif croissant",
               "event": [
                 {
                   "listen": "test",
@@ -1120,11 +2123,335 @@
                     "tries-tarif"
                   ]
                 },
-                "description": "`findAllByOrderByTarifJournalierAsc`."
+                "description": "`findAllByOrderByTarifJournalierAsc`"
               }
             },
             {
-              "name": "GET - [JPQL] Disponibles sur période",
+              "name": "Clients par email",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clients/email?email=amine.trabelsi@email.com",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients",
+                    "email"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "amine.trabelsi@email.com"
+                    }
+                  ]
+                },
+                "description": "`findByEmail`"
+              }
+            },
+            {
+              "name": "Clients par nom contenant",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clients/nom?nom=Trabelsi",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients",
+                    "nom"
+                  ],
+                  "query": [
+                    {
+                      "key": "nom",
+                      "value": "Trabelsi"
+                    }
+                  ]
+                },
+                "description": "`findByNomContaining`"
+              }
+            },
+            {
+              "name": "Réservations par client",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservations/client/{{clientId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservations",
+                    "client",
+                    "{{clientId}}"
+                  ]
+                },
+                "description": "`findByClientIdClient`"
+              }
+            },
+            {
+              "name": "Réservations par statut",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservations/statut?statut=CONFIRMEE",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservations",
+                    "statut"
+                  ],
+                  "query": [
+                    {
+                      "key": "statut",
+                      "value": "CONFIRMEE"
+                    }
+                  ]
+                },
+                "description": "`findByStatut`"
+              }
+            },
+            {
+              "name": "Employés par nom contenant",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employes/recherche?nom=Ben",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employes",
+                    "recherche"
+                  ],
+                  "query": [
+                    {
+                      "key": "nom",
+                      "value": "Ben"
+                    }
+                  ]
+                },
+                "description": "`findByNomContaining`"
+              }
+            },
+            {
+              "name": "Agences par ville",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/agences/ville?ville=Tunis",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "agences",
+                    "ville"
+                  ],
+                  "query": [
+                    {
+                      "key": "ville",
+                      "value": "Tunis"
+                    }
+                  ]
+                },
+                "description": "`findByVille`"
+              }
+            },
+            {
+              "name": "Paiements par contrat",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/paiements/contrat/{{contratId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "paiements",
+                    "contrat",
+                    "{{contratId}}"
+                  ]
+                },
+                "description": "`findByContrat_IdContrat`"
+              }
+            },
+            {
+              "name": "Contrats valides",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/contrats/valides?valide=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "contrats",
+                    "valides"
+                  ],
+                  "query": [
+                    {
+                      "key": "valide",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "description": "`findByValide`"
+              }
+            },
+            {
+              "name": "Maintenances par véhicule",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/maintenances/vehicule/{{vehiculeId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "maintenances",
+                    "vehicule",
+                    "{{vehiculeId}}"
+                  ]
+                },
+                "description": "`findByVehicule_IdVehicule`"
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Partie II — JPQL & Stats (Exercices 7 à 9 du TP)",
+          "description": "",
+          "item": [
+            {
+              "name": "Ex 7.1 — Véhicules disponibles (JPQL période)",
               "event": [
                 {
                   "listen": "test",
@@ -1169,11 +2496,11 @@
                     }
                   ]
                 },
-                "description": "`rechercherVehiculesDisponibles`."
+                "description": "`rechercherVehiculesDisponibles`"
               }
             },
             {
-              "name": "GET - [JPQL] Véhicules à libérer",
+              "name": "Ex 7.2 — Véhicules à libérer (JPQL)",
               "event": [
                 {
                   "listen": "test",
@@ -1200,1505 +2527,11 @@
                     "a-liberer"
                   ]
                 },
-                "description": "`trouverVehiculesAReleaser`."
+                "description": "`trouverVehiculesAReleaser`"
               }
             },
             {
-              "name": "GET - [JPQL Stats] Statistiques par statut",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/vehicules/stats/par-statut",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "vehicules",
-                    "stats",
-                    "par-statut"
-                  ]
-                },
-                "description": "`GROUP BY v.statut` -> `VehiculeStatutStatsDTO`."
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "03. Employés",
-      "description": "Gestion des employés (`EmployeDTO`, `EmployeRoleStatsDTO`).",
-      "item": [
-        {
-          "name": "1. CRUD",
-          "description": "Opérations CRUD standard sur `/employes`.",
-          "item": [
-            {
-              "name": "GET - Lister tous les employés",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/employes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes"
-                  ]
-                },
-                "description": "Retourne `List<EmployeDTO>`."
-              }
-            },
-            {
-              "name": "GET - Consulter un employé par ID",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/employes/{{employeId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes",
-                    "{{employeId}}"
-                  ]
-                },
-                "description": "Retourne `EmployeDTO`."
-              }
-            },
-            {
-              "name": "POST - Créer un employé",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 201', function () {",
-                      "    pm.response.to.have.status(201);",
-                      "});",
-                      "if (pm.response.code === 201) {",
-                      "    var json = pm.response.json();",
-                      "    if (json.id) pm.collectionVariables.set('employeId', json.id);",
-                      "}"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/employes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes"
-                  ]
-                },
-                "description": "Crée un employé et sauvegarde `{{employeId}}`.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"nom\": \"Ben Ali\",\n    \"prenom\": \"Sami\",\n    \"role\": \"AGENT\"\n}"
-                }
-              }
-            },
-            {
-              "name": "PUT - Modifier un employé",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/employes/{{employeId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes",
-                    "{{employeId}}"
-                  ]
-                },
-                "description": "Met à jour l'employé.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"nom\": \"Ben Ali\",\n    \"prenom\": \"Sami\",\n    \"role\": \"MANAGER\"\n}"
-                }
-              }
-            },
-            {
-              "name": "DELETE - Supprimer un employé",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 204', function () {",
-                      "    pm.response.to.have.status(204);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/employes/{{employeId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes",
-                    "{{employeId}}"
-                  ]
-                },
-                "description": "Supprime l'employé."
-              }
-            }
-          ]
-        },
-        {
-          "name": "2. Validation & Erreurs (400 / 404)",
-          "description": "Tests Bean Validation et `GlobalExceptionHandler`.",
-          "item": [
-            {
-              "name": "POST - [400] Employé nom vide (@NotBlank)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 400', function () {",
-                      "    pm.response.to.have.status(400);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/employes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes"
-                  ]
-                },
-                "description": "Rejeté car `nom` est vide.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"nom\": \"\",\n    \"prenom\": \"Sami\",\n    \"role\": \"AGENT\"\n}"
-                }
-              }
-            },
-            {
-              "name": "GET - [404] Employé inexistant",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 404', function () {",
-                      "    pm.response.to.have.status(404);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/employes/99999",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes",
-                    "99999"
-                  ]
-                },
-                "description": "Retourne `404 Not Found`."
-              }
-            }
-          ]
-        },
-        {
-          "name": "3. Affectation & Désaffectation (Atelier 7)",
-          "description": "Association `Employe` ↔ `Agence` côté propriétaire.",
-          "item": [
-            {
-              "name": "PUT - Affecter employé à agence",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "PUT",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/employes/{{employeId}}/affecter-agence/{{agenceId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes",
-                    "{{employeId}}",
-                    "affecter-agence",
-                    "{{agenceId}}"
-                  ]
-                },
-                "description": "Associe l'employé à `{{agenceId}}`."
-              }
-            },
-            {
-              "name": "PUT - Désaffecter employé de l'agence",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "PUT",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/employes/{{employeId}}/desaffecter-agence",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes",
-                    "{{employeId}}",
-                    "desaffecter-agence"
-                  ]
-                },
-                "description": "Met `agence` à `null`."
-              }
-            }
-          ]
-        },
-        {
-          "name": "4. Query Methods, JPQL & Stats (Atelier 8)",
-          "description": "Recherches et statistiques sur `Employe`.",
-          "item": [
-            {
-              "name": "GET - [Query Method] Par nom contenant",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/employes/recherche?nom=Ben",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes",
-                    "recherche"
-                  ],
-                  "query": [
-                    {
-                      "key": "nom",
-                      "value": "Ben"
-                    }
-                  ]
-                },
-                "description": "`findByNomContaining`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Par nom d'agence",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/employes/agence-nom?nomAgence=Agence Lac 2",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes",
-                    "agence-nom"
-                  ],
-                  "query": [
-                    {
-                      "key": "nomAgence",
-                      "value": "Agence Lac 2"
-                    }
-                  ]
-                },
-                "description": "`findByAgenceNom`."
-              }
-            },
-            {
-              "name": "GET - [JPQL] Par agence et rôle",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/employes/agence/{{agenceId}}/role/AGENT",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes",
-                    "agence",
-                    "{{agenceId}}",
-                    "role",
-                    "AGENT"
-                  ]
-                },
-                "description": "`rechercherParAgenceEtRole`."
-              }
-            },
-            {
-              "name": "GET - [JPQL Stats] Statistiques par rôle",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/employes/stats/par-role",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "employes",
-                    "stats",
-                    "par-role"
-                  ]
-                },
-                "description": "`GROUP BY e.role` -> `EmployeRoleStatsDTO`."
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "04. Clients",
-      "description": "Gestion des clients (`ClientDTO`).",
-      "item": [
-        {
-          "name": "1. CRUD",
-          "description": "Opérations CRUD standard sur `/clients`.",
-          "item": [
-            {
-              "name": "GET - Lister tous les clients",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/clients",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clients"
-                  ]
-                },
-                "description": "Retourne `List<ClientDTO>`."
-              }
-            },
-            {
-              "name": "GET - Consulter un client par ID",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/clients/{{clientId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clients",
-                    "{{clientId}}"
-                  ]
-                },
-                "description": "Retourne `ClientDTO`."
-              }
-            },
-            {
-              "name": "POST - Créer un client valide",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 201', function () {",
-                      "    pm.response.to.have.status(201);",
-                      "});",
-                      "if (pm.response.code === 201) {",
-                      "    var json = pm.response.json();",
-                      "    if (json.id) pm.collectionVariables.set('clientId', json.id);",
-                      "}"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/clients",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clients"
-                  ]
-                },
-                "description": "Crée un client et sauvegarde `{{clientId}}`.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"nom\": \"Trabelsi\",\n    \"prenom\": \"Amine\",\n    \"email\": \"amine.trabelsi@email.com\",\n    \"telephone\": \"+216 20 123 456\",\n    \"numPermis\": \"B1234567\"\n}"
-                }
-              }
-            },
-            {
-              "name": "PUT - Modifier un client",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/clients/{{clientId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clients",
-                    "{{clientId}}"
-                  ]
-                },
-                "description": "Met à jour le client.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"nom\": \"Trabelsi\",\n    \"prenom\": \"Amine\",\n    \"email\": \"amine.trabelsi@email.com\",\n    \"telephone\": \"+216 22 999 888\",\n    \"numPermis\": \"B1234567\"\n}"
-                }
-              }
-            },
-            {
-              "name": "DELETE - Supprimer un client",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 204', function () {",
-                      "    pm.response.to.have.status(204);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/clients/{{clientId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clients",
-                    "{{clientId}}"
-                  ]
-                },
-                "description": "Supprime le client."
-              }
-            }
-          ]
-        },
-        {
-          "name": "2. Validation & Erreurs (400 / 404)",
-          "description": "Tests Bean Validation et `GlobalExceptionHandler`.",
-          "item": [
-            {
-              "name": "POST - [400] Client email invalide (@Email)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 400', function () {",
-                      "    pm.response.to.have.status(400);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/clients",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clients"
-                  ]
-                },
-                "description": "Rejeté car `email` n'est pas au format email.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"nom\": \"Dupont\",\n    \"prenom\": \"Jean\",\n    \"email\": \"email_invalide\"\n}"
-                }
-              }
-            },
-            {
-              "name": "GET - [404] Client inexistant",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 404', function () {",
-                      "    pm.response.to.have.status(404);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/clients/99999",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clients",
-                    "99999"
-                  ]
-                },
-                "description": "Retourne `404 Not Found`."
-              }
-            }
-          ]
-        },
-        {
-          "name": "3. Query Methods & JPQL (Atelier 8)",
-          "description": "Recherches dérivées et JPQL sur `Client`.",
-          "item": [
-            {
-              "name": "GET - [Query Method] Par email",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/clients/email?email=amine.trabelsi@email.com",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clients",
-                    "email"
-                  ],
-                  "query": [
-                    {
-                      "key": "email",
-                      "value": "amine.trabelsi@email.com"
-                    }
-                  ]
-                },
-                "description": "`findByEmail`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Par numéro de permis",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/clients/permis?numPermis=B1234567",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clients",
-                    "permis"
-                  ],
-                  "query": [
-                    {
-                      "key": "numPermis",
-                      "value": "B1234567"
-                    }
-                  ]
-                },
-                "description": "`findByNumPermis`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Par nom contenant",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/clients/nom?nom=Trabelsi",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clients",
-                    "nom"
-                  ],
-                  "query": [
-                    {
-                      "key": "nom",
-                      "value": "Trabelsi"
-                    }
-                  ]
-                },
-                "description": "`findByNomContaining`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Existe par email",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/clients/exists-email?email=amine.trabelsi@email.com",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clients",
-                    "exists-email"
-                  ],
-                  "query": [
-                    {
-                      "key": "email",
-                      "value": "amine.trabelsi@email.com"
-                    }
-                  ]
-                },
-                "description": "`existsByEmail`."
-              }
-            },
-            {
-              "name": "GET - [JPQL] Recherche par mot-clé",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/clients/recherche?keyword=Amine",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "clients",
-                    "recherche"
-                  ],
-                  "query": [
-                    {
-                      "key": "keyword",
-                      "value": "Amine"
-                    }
-                  ]
-                },
-                "description": "`@Query` sur `nom`, `prenom`, `email`."
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "05. Réservations",
-      "description": "Gestion des réservations (`ReservationRequestDTO`, `ReservationResponseDTO`, `TopClientDTO`).",
-      "item": [
-        {
-          "name": "1. CRUD",
-          "description": "Opérations CRUD standard sur `/reservations`.",
-          "item": [
-            {
-              "name": "GET - Lister toutes les réservations",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations"
-                  ]
-                },
-                "description": "Retourne `List<ReservationResponseDTO>`."
-              }
-            },
-            {
-              "name": "GET - Consulter une réservation par ID",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations/{{reservationId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations",
-                    "{{reservationId}}"
-                  ]
-                },
-                "description": "Retourne `ReservationResponseDTO`."
-              }
-            },
-            {
-              "name": "POST - Créer une réservation valide",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 201', function () {",
-                      "    pm.response.to.have.status(201);",
-                      "});",
-                      "if (pm.response.code === 201) {",
-                      "    var json = pm.response.json();",
-                      "    if (json.id) pm.collectionVariables.set('reservationId', json.id);",
-                      "}"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations"
-                  ]
-                },
-                "description": "Crée une réservation et sauvegarde `{{reservationId}}`.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"clientId\": 1,\n    \"vehiculeId\": 1,\n    \"dateDebut\": \"2026-12-10\",\n    \"dateFin\": \"2026-12-15\"\n}"
-                }
-              }
-            },
-            {
-              "name": "PUT - Modifier une réservation",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations/{{reservationId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations",
-                    "{{reservationId}}"
-                  ]
-                },
-                "description": "Met à jour la réservation.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"clientId\": 1,\n    \"vehiculeId\": 1,\n    \"dateDebut\": \"2026-12-12\",\n    \"dateFin\": \"2026-12-18\"\n}"
-                }
-              }
-            },
-            {
-              "name": "DELETE - Supprimer une réservation",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 204', function () {",
-                      "    pm.response.to.have.status(204);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations/{{reservationId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations",
-                    "{{reservationId}}"
-                  ]
-                },
-                "description": "Supprime la réservation."
-              }
-            }
-          ]
-        },
-        {
-          "name": "2. Validation, Validator & Erreurs (400 / 404)",
-          "description": "Bean Validation + `ReservationRequestValidator` + `404`.",
-          "item": [
-            {
-              "name": "POST - [400] Sans dates (@NotNull)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 400', function () {",
-                      "    pm.response.to.have.status(400);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations"
-                  ]
-                },
-                "description": "Rejeté par Bean Validation.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"clientId\": 1,\n    \"vehiculeId\": 1\n}"
-                }
-              }
-            },
-            {
-              "name": "POST - [400] Dates incohérentes (ReservationRequestValidator)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 400', function () {",
-                      "    pm.response.to.have.status(400);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations"
-                  ]
-                },
-                "description": "Rejeté par le validateur personnalisé (`dateFin <= dateDebut`).",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"clientId\": 1,\n    \"vehiculeId\": 1,\n    \"dateDebut\": \"2026-12-15\",\n    \"dateFin\": \"2026-12-10\"\n}"
-                }
-              }
-            },
-            {
-              "name": "GET - [404] Réservation inexistante",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 404', function () {",
-                      "    pm.response.to.have.status(404);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations/99999",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations",
-                    "99999"
-                  ]
-                },
-                "description": "Retourne `404 Not Found`."
-              }
-            }
-          ]
-        },
-        {
-          "name": "3. Query Methods, JPQL & Stats (Atelier 8)",
-          "description": "Recherches et statistiques sur `Reservation`.",
-          "item": [
-            {
-              "name": "GET - [Query Method] Par client",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations/client/{{clientId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations",
-                    "client",
-                    "{{clientId}}"
-                  ]
-                },
-                "description": "`findByClientIdClient`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Par statut",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations/statut?statut=CONFIRMEE",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations",
-                    "statut"
-                  ],
-                  "query": [
-                    {
-                      "key": "statut",
-                      "value": "CONFIRMEE"
-                    }
-                  ]
-                },
-                "description": "`findByStatut`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Date début entre",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations/periode?debut=2026-01-01&fin=2026-12-31",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations",
-                    "periode"
-                  ],
-                  "query": [
-                    {
-                      "key": "debut",
-                      "value": "2026-01-01"
-                    },
-                    {
-                      "key": "fin",
-                      "value": "2026-12-31"
-                    }
-                  ]
-                },
-                "description": "`findByDateDebutBetween`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Date fin après",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations/apres-date?date=2026-01-01",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations",
-                    "apres-date"
-                  ],
-                  "query": [
-                    {
-                      "key": "date",
-                      "value": "2026-01-01"
-                    }
-                  ]
-                },
-                "description": "`findByDateFinAfter`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Par statut et agence",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations/agence/{{agenceId}}/statut/CONFIRMEE",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations",
-                    "agence",
-                    "{{agenceId}}",
-                    "statut",
-                    "CONFIRMEE"
-                  ]
-                },
-                "description": "`findByStatutAndVehiculeAgenceIdAgence`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Existe pour véhicule et statut",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/reservations/vehicule/{{vehiculeId}}/exists-statut?statut=CONFIRMEE",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "reservations",
-                    "vehicule",
-                    "{{vehiculeId}}",
-                    "exists-statut"
-                  ],
-                  "query": [
-                    {
-                      "key": "statut",
-                      "value": "CONFIRMEE"
-                    }
-                  ]
-                },
-                "description": "`existsByVehicule_IdVehiculeAndStatut`."
-              }
-            },
-            {
-              "name": "GET - [JPQL Stats] Top 5 Clients",
+              "name": "Ex 8.1 — Top 5 Clients (JPQL + TopClientDTO)",
               "event": [
                 {
                   "listen": "test",
@@ -2731,11 +2564,11 @@
                     }
                   ]
                 },
-                "description": "`GROUP BY client ORDER BY COUNT(r) DESC` -> `TopClientDTO`."
+                "description": "`topClients`"
               }
             },
             {
-              "name": "GET - [JPQL Stats] Chiffre d'affaires par agence",
+              "name": "Ex 9.1 — Chiffre d'affaires par agence (JPQL + DTO)",
               "event": [
                 {
                   "listen": "test",
@@ -2762,354 +2595,11 @@
                     "chiffre-affaires-agences"
                   ]
                 },
-                "description": "`SUM(c.montantTotal)` -> `ChiffreAffaireAgenceDTO`."
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "06. Contrats",
-      "description": "Gestion des contrats (`ContratDTO`, `ChiffreAffaireAgenceDTO`).",
-      "item": [
-        {
-          "name": "1. CRUD",
-          "description": "Opérations CRUD standard sur `/contrats`.",
-          "item": [
-            {
-              "name": "GET - Lister tous les contrats",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/contrats",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "contrats"
-                  ]
-                },
-                "description": "Retourne `List<ContratDTO>`."
+                "description": "`chiffreAffaireParAgence`"
               }
             },
             {
-              "name": "GET - Consulter un contrat par ID",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/contrats/{{contratId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "contrats",
-                    "{{contratId}}"
-                  ]
-                },
-                "description": "Retourne `ContratDTO`."
-              }
-            },
-            {
-              "name": "POST - Créer un contrat valide",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 201', function () {",
-                      "    pm.response.to.have.status(201);",
-                      "});",
-                      "if (pm.response.code === 201) {",
-                      "    var json = pm.response.json();",
-                      "    if (json.id) pm.collectionVariables.set('contratId', json.id);",
-                      "}"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/contrats",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "contrats"
-                  ]
-                },
-                "description": "Crée un contrat et sauvegarde `{{contratId}}`.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"dateSignature\": \"2026-12-03\",\n    \"montantTotal\": 540.0,\n    \"valide\": true\n}"
-                }
-              }
-            },
-            {
-              "name": "PUT - Modifier un contrat",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/contrats/{{contratId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "contrats",
-                    "{{contratId}}"
-                  ]
-                },
-                "description": "Met à jour le contrat.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"dateSignature\": \"2026-12-03\",\n    \"montantTotal\": 600.0,\n    \"valide\": true\n}"
-                }
-              }
-            },
-            {
-              "name": "DELETE - Supprimer un contrat",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 204', function () {",
-                      "    pm.response.to.have.status(204);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/contrats/{{contratId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "contrats",
-                    "{{contratId}}"
-                  ]
-                },
-                "description": "Supprime le contrat."
-              }
-            }
-          ]
-        },
-        {
-          "name": "2. Validation & Erreurs (400 / 404)",
-          "description": "Tests Bean Validation et `GlobalExceptionHandler`.",
-          "item": [
-            {
-              "name": "POST - [400] Montant négatif (@PositiveOrZero)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 400', function () {",
-                      "    pm.response.to.have.status(400);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/contrats",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "contrats"
-                  ]
-                },
-                "description": "Rejeté car `montantTotal < 0`.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"dateSignature\": \"2026-12-03\",\n    \"montantTotal\": -100.0,\n    \"valide\": true\n}"
-                }
-              }
-            },
-            {
-              "name": "GET - [404] Contrat inexistant",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 404', function () {",
-                      "    pm.response.to.have.status(404);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/contrats/99999",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "contrats",
-                    "99999"
-                  ]
-                },
-                "description": "Retourne `404 Not Found`."
-              }
-            }
-          ]
-        },
-        {
-          "name": "3. Query Methods, JPQL & Stats (Atelier 8)",
-          "description": "Recherches et statistiques sur `Contrat`.",
-          "item": [
-            {
-              "name": "GET - [Query Method] Contrats valides",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/contrats/valides?valide=true",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "contrats",
-                    "valides"
-                  ],
-                  "query": [
-                    {
-                      "key": "valide",
-                      "value": "true"
-                    }
-                  ]
-                },
-                "description": "`findByValide`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Montant supérieur à",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/contrats/montant-min?montant=100",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "contrats",
-                    "montant-min"
-                  ],
-                  "query": [
-                    {
-                      "key": "montant",
-                      "value": "100"
-                    }
-                  ]
-                },
-                "description": "`findByMontantTotalGreaterThan`."
-              }
-            },
-            {
-              "name": "GET - [JPQL] Échéance proche (30j)",
+              "name": "Ex 9.2 — Contrats à échéance proche (JPQL)",
               "event": [
                 {
                   "listen": "test",
@@ -3142,237 +2632,17 @@
                     }
                   ]
                 },
-                "description": "`trouverContratsAEcheanceProche`."
-              }
-            },
-            {
-              "name": "GET - [JPQL Stats] Chiffre d'affaires par agence",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/contrats/stats/chiffre-affaires-agences",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "contrats",
-                    "stats",
-                    "chiffre-affaires-agences"
-                  ]
-                },
-                "description": "`SUM(c.montantTotal)` -> `ChiffreAffaireAgenceDTO`."
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "07. Paiements",
-      "description": "Gestion des paiements (`PaiementDTO`, `PaiementModeStatsDTO`).",
-      "item": [
-        {
-          "name": "1. Consultation & Création",
-          "description": "Endpoints de paiement exposés (création + lecture).",
-          "item": [
-            {
-              "name": "GET - Lister tous les paiements",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/paiements",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "paiements"
-                  ]
-                },
-                "description": "Retourne `List<PaiementDTO>`."
-              }
-            },
-            {
-              "name": "GET - Consulter un paiement par ID",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/paiements/5",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "paiements",
-                    "5"
-                  ]
-                },
-                "description": "Retourne `PaiementDTO`."
-              }
-            },
-            {
-              "name": "POST - Enregistrer un paiement valide",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 201', function () {",
-                      "    pm.response.to.have.status(201);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/paiements",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "paiements"
-                  ]
-                },
-                "description": "Enregistre un paiement lié à un contrat.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"montant\": 250.0,\n    \"datePaiement\": \"2026-12-03\",\n    \"modePaiement\": \"CARTE\",\n    \"contratId\": 1\n}"
-                }
+                "description": "`trouverContratsAEcheanceProche`"
               }
             }
           ]
         },
         {
-          "name": "2. Validation & Erreurs (400 / 404)",
-          "description": "Tests Bean Validation et `GlobalExceptionHandler`.",
+          "name": "3. JPQL & Stats — Toutes les autres entités",
+          "description": "",
           "item": [
             {
-              "name": "POST - [400] Montant négatif (@Positive)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 400', function () {",
-                      "    pm.response.to.have.status(400);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/paiements",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "paiements"
-                  ]
-                },
-                "description": "Rejeté car `montant <= 0`.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"montant\": -50.0,\n    \"modePaiement\": \"CARTE\",\n    \"contratId\": 1\n}"
-                }
-              }
-            },
-            {
-              "name": "GET - [404] Paiement inexistant",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 404', function () {",
-                      "    pm.response.to.have.status(404);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/paiements/99999",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "paiements",
-                    "99999"
-                  ]
-                },
-                "description": "Retourne `404 Not Found`."
-              }
-            }
-          ]
-        },
-        {
-          "name": "3. Query Methods, JPQL & Stats (Atelier 8)",
-          "description": "Recherches et statistiques sur `Paiement`.",
-          "item": [
-            {
-              "name": "GET - [Query Method] Par contrat",
+              "name": "Agences — Recherche mot-clé (JPQL)",
               "event": [
                 {
                   "listen": "test",
@@ -3390,62 +2660,192 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{baseUrl}}/paiements/contrat/{{contratId}}",
+                  "raw": "{{baseUrl}}/agences/recherche?keyword=Tunis",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
-                    "paiements",
-                    "contrat",
-                    "{{contratId}}"
-                  ]
-                },
-                "description": "`findByContrat_IdContrat`."
-              }
-            },
-            {
-              "name": "GET - [Query Method] Sur une période",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/paiements/periode?debut=2026-01-01&fin=2026-12-31",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "paiements",
-                    "periode"
+                    "agences",
+                    "recherche"
                   ],
                   "query": [
                     {
-                      "key": "debut",
-                      "value": "2026-01-01"
-                    },
-                    {
-                      "key": "fin",
-                      "value": "2026-12-31"
+                      "key": "keyword",
+                      "value": "Tunis"
                     }
                   ]
                 },
-                "description": "`findByDatePaiementBetween`."
+                "description": "`rechercherParMotCle`"
               }
             },
             {
-              "name": "GET - [JPQL] Total payé pour un contrat",
+              "name": "Agences — Stats véhicules & employés (DTO)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/agences/stats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "agences",
+                    "stats"
+                  ]
+                },
+                "description": "`AgenceStatsDTO`"
+              }
+            },
+            {
+              "name": "Véhicules — Stats par statut (DTO)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/vehicules/stats/par-statut",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "vehicules",
+                    "stats",
+                    "par-statut"
+                  ]
+                },
+                "description": "`VehiculeStatutStatsDTO`"
+              }
+            },
+            {
+              "name": "Clients — Recherche mot-clé (JPQL)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clients/recherche?keyword=Amine",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clients",
+                    "recherche"
+                  ],
+                  "query": [
+                    {
+                      "key": "keyword",
+                      "value": "Amine"
+                    }
+                  ]
+                },
+                "description": "`rechercherClients`"
+              }
+            },
+            {
+              "name": "Employés — Par agence & rôle (JPQL)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employes/agence/{{agenceId}}/role/AGENT",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employes",
+                    "agence",
+                    "{{agenceId}}",
+                    "role",
+                    "AGENT"
+                  ]
+                },
+                "description": "`rechercherParAgenceEtRole`"
+              }
+            },
+            {
+              "name": "Employés — Stats par rôle (DTO)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Statut HTTP attendu : 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employes/stats/par-role",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employes",
+                    "stats",
+                    "par-role"
+                  ]
+                },
+                "description": "`EmployeRoleStatsDTO`"
+              }
+            },
+            {
+              "name": "Paiements — Total payé par contrat (JPQL)",
               "event": [
                 {
                   "listen": "test",
@@ -3474,11 +2874,11 @@
                     "total"
                   ]
                 },
-                "description": "`COALESCE(SUM(p.montant), 0)`."
+                "description": "`calculerTotalParContrat`"
               }
             },
             {
-              "name": "GET - [JPQL Stats] Statistiques par mode",
+              "name": "Paiements — Stats par mode (DTO)",
               "event": [
                 {
                   "listen": "test",
@@ -3506,280 +2906,11 @@
                     "par-mode"
                   ]
                 },
-                "description": "`GROUP BY p.modePaiement` -> `PaiementModeStatsDTO`."
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "08. Équipements",
-      "description": "Gestion des équipements (`EquipementDTO`, `EquipementUsageStatsDTO`).",
-      "item": [
-        {
-          "name": "1. CRUD",
-          "description": "Opérations CRUD standard sur `/equipements`.",
-          "item": [
-            {
-              "name": "GET - Lister tous les équipements",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/equipements",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "equipements"
-                  ]
-                },
-                "description": "Retourne `List<EquipementDTO>`."
+                "description": "`PaiementModeStatsDTO`"
               }
             },
             {
-              "name": "GET - Consulter un équipement par ID",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/equipements/{{equipementId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "equipements",
-                    "{{equipementId}}"
-                  ]
-                },
-                "description": "Retourne `EquipementDTO`."
-              }
-            },
-            {
-              "name": "POST - Créer un équipement",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 201', function () {",
-                      "    pm.response.to.have.status(201);",
-                      "});",
-                      "if (pm.response.code === 201) {",
-                      "    var json = pm.response.json();",
-                      "    if (json.id) pm.collectionVariables.set('equipementId', json.id);",
-                      "}"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/equipements",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "equipements"
-                  ]
-                },
-                "description": "Crée un équipement et sauvegarde `{{equipementId}}`.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"libelle\": \"GPS Intégré\"\n}"
-                }
-              }
-            },
-            {
-              "name": "PUT - Modifier un équipement",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/equipements/{{equipementId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "equipements",
-                    "{{equipementId}}"
-                  ]
-                },
-                "description": "Met à jour l'équipement.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"libelle\": \"GPS + Caméra de recul\"\n}"
-                }
-              }
-            },
-            {
-              "name": "DELETE - Supprimer un équipement",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 204', function () {",
-                      "    pm.response.to.have.status(204);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/equipements/{{equipementId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "equipements",
-                    "{{equipementId}}"
-                  ]
-                },
-                "description": "Supprime l'équipement."
-              }
-            }
-          ]
-        },
-        {
-          "name": "2. Validation & Erreurs (400 / 404)",
-          "description": "Tests Bean Validation et `GlobalExceptionHandler`.",
-          "item": [
-            {
-              "name": "POST - [400] Libellé vide (@NotBlank)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 400', function () {",
-                      "    pm.response.to.have.status(400);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/equipements",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "equipements"
-                  ]
-                },
-                "description": "Rejeté car `libelle` est vide.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"libelle\": \"\"\n}"
-                }
-              }
-            },
-            {
-              "name": "GET - [404] Équipement inexistant",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 404', function () {",
-                      "    pm.response.to.have.status(404);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/equipements/99999",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "equipements",
-                    "99999"
-                  ]
-                },
-                "description": "Retourne `404 Not Found`."
-              }
-            }
-          ]
-        },
-        {
-          "name": "3. JPQL & Stats (Atelier 8)",
-          "description": "Recherche et statistiques sur `Equipement`.",
-          "item": [
-            {
-              "name": "GET - [JPQL] Recherche par libellé",
+              "name": "Équipements — Recherche par libellé (JPQL)",
               "event": [
                 {
                   "listen": "test",
@@ -3812,11 +2943,11 @@
                     }
                   ]
                 },
-                "description": "`rechercherParLibelle`."
+                "description": "`rechercherParLibelle`"
               }
             },
             {
-              "name": "GET - [JPQL Stats] Statistiques d'utilisation",
+              "name": "Équipements — Stats d'utilisation (DTO)",
               "event": [
                 {
                   "listen": "test",
@@ -3843,273 +2974,11 @@
                     "stats"
                   ]
                 },
-                "description": "`COUNT(v)` -> `EquipementUsageStatsDTO`."
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "09. Maintenances",
-      "description": "Gestion des maintenances (`MaintenanceDTO`, `MaintenanceVehiculeStatsDTO`).",
-      "item": [
-        {
-          "name": "1. CRUD",
-          "description": "Opérations CRUD standard sur `/maintenances`.",
-          "item": [
-            {
-              "name": "GET - Lister toutes les maintenances",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/maintenances",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "maintenances"
-                  ]
-                },
-                "description": "Retourne `List<MaintenanceDTO>`."
+                "description": "`EquipementUsageStatsDTO`"
               }
             },
             {
-              "name": "GET - Consulter une maintenance par ID",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/maintenances/{{maintenanceId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "maintenances",
-                    "{{maintenanceId}}"
-                  ]
-                },
-                "description": "Retourne `MaintenanceDTO`."
-              }
-            },
-            {
-              "name": "POST - Créer une maintenance",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 201', function () {",
-                      "    pm.response.to.have.status(201);",
-                      "});",
-                      "if (pm.response.code === 201) {",
-                      "    var json = pm.response.json();",
-                      "    if (json.id) pm.collectionVariables.set('maintenanceId', json.id);",
-                      "}"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/maintenances",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "maintenances"
-                  ]
-                },
-                "description": "Crée une maintenance et sauvegarde `{{maintenanceId}}`.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"dateDebut\": \"2026-12-01\",\n    \"dateFin\": \"2026-12-05\",\n    \"description\": \"Vidange et révision complète\",\n    \"vehiculeId\": 1\n}"
-                }
-              }
-            },
-            {
-              "name": "PUT - Modifier une maintenance",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/maintenances/{{maintenanceId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "maintenances",
-                    "{{maintenanceId}}"
-                  ]
-                },
-                "description": "Met à jour la maintenance.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n    \"dateDebut\": \"2026-12-01\",\n    \"dateFin\": \"2026-12-06\",\n    \"description\": \"Révision + Freins\",\n    \"vehiculeId\": 1\n}"
-                }
-              }
-            },
-            {
-              "name": "DELETE - Supprimer une maintenance",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 204', function () {",
-                      "    pm.response.to.have.status(204);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/maintenances/{{maintenanceId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "maintenances",
-                    "{{maintenanceId}}"
-                  ]
-                },
-                "description": "Supprime la maintenance."
-              }
-            }
-          ]
-        },
-        {
-          "name": "2. Erreurs (404)",
-          "description": "Tests `GlobalExceptionHandler`.",
-          "item": [
-            {
-              "name": "GET - [404] Maintenance inexistante",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 404', function () {",
-                      "    pm.response.to.have.status(404);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/maintenances/99999",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "maintenances",
-                    "99999"
-                  ]
-                },
-                "description": "Retourne `404 Not Found`."
-              }
-            }
-          ]
-        },
-        {
-          "name": "3. Query Methods, JPQL & Stats (Atelier 8)",
-          "description": "Recherches et statistiques sur `Maintenance`.",
-          "item": [
-            {
-              "name": "GET - [Query Method] Par véhicule",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/maintenances/vehicule/{{vehiculeId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "maintenances",
-                    "vehicule",
-                    "{{vehiculeId}}"
-                  ]
-                },
-                "description": "`findByVehicule_IdVehicule`."
-              }
-            },
-            {
-              "name": "GET - [JPQL] Maintenances en cours",
+              "name": "Maintenances — En cours (JPQL)",
               "event": [
                 {
                   "listen": "test",
@@ -4136,11 +3005,11 @@
                     "en-cours"
                   ]
                 },
-                "description": "`trouverMaintenancesEnCours`."
+                "description": "`trouverMaintenancesEnCours`"
               }
             },
             {
-              "name": "GET - [JPQL Stats] Statistiques par véhicule",
+              "name": "Maintenances — Stats par véhicule (DTO)",
               "event": [
                 {
                   "listen": "test",
@@ -4168,7 +3037,7 @@
                     "par-vehicule"
                   ]
                 },
-                "description": "`COUNT(m)` -> `MaintenanceVehiculeStatsDTO`."
+                "description": "`MaintenanceVehiculeStatsDTO`"
               }
             }
           ]
@@ -4176,183 +3045,171 @@
       ]
     },
     {
-      "name": "10. Atelier 9 — Spring Scheduler (Traitements Automatiques)",
-      "description": "Déclenchement manuel des deux schedulers via `SchedulerTestController` (vérifier les logs Spring Boot et la BD).",
+      "name": "04. Atelier 9 — Spring Scheduler",
+      "description": "Déclenchement manuel des traitements planifiés (vérifier la console Run d'IntelliJ).",
       "item": [
         {
-          "name": "1. Déclenchement Scheduler",
-          "description": "Appels POST vers `/test/scheduler/*`.",
-          "item": [
+          "name": "POST — Détection contrats à échéance",
+          "event": [
             {
-              "name": "POST - Tester alerte contrats à échéance",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/test/scheduler/contrats-echeance",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "test",
-                    "scheduler",
-                    "contrats-echeance"
-                  ]
-                },
-                "description": "Déclenche `ContratEcheanceScheduler.alerterContratsAEcheance()` (seuil `AgenceGlobalConfig` = 48h).\n- **Logs attendus** : `[ALERTE ECHEANCE]` et `[SCHEDULER] X contrat(s) detecte(s)`."
-              }
-            },
-            {
-              "name": "POST - Tester libération automatique des véhicules",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/test/scheduler/liberation-vehicules",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "test",
-                    "scheduler",
-                    "liberation-vehicules"
-                  ]
-                },
-                "description": "Déclenche `VehiculeReleaseScheduler.libererVehicules()` : passe les véhicules sans autre réservation active à `DISPONIBLE` et les réservations confirmées dépassées à `TERMINEE`.\n- **Logs attendus** : `[SCHEDULER] Vehicule ... libere`."
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/test/scheduler/contrats-echeance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "test",
+                "scheduler",
+                "contrats-echeance"
+              ]
+            },
+            "description": "Déclenche `ContratEcheanceScheduler.alerterContratsAEcheance()`."
+          }
+        },
+        {
+          "name": "POST — Libération automatique des véhicules",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/test/scheduler/liberation-vehicules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "test",
+                "scheduler",
+                "liberation-vehicules"
+              ]
+            },
+            "description": "Déclenche `VehiculeReleaseScheduler.libererVehicules()`."
+          }
         }
       ]
     },
     {
-      "name": "11. Atelier 10 — Spring AOP (Logs, Performance & Exceptions)",
-      "description": "Vérification des 3 aspects (`LoggingAspect`, `PerformanceAspect`, `ExceptionHandlingAspect`) dans les logs Spring Boot.",
+      "name": "05. Atelier 10 — Spring AOP",
+      "description": "Appels REST déclenchant LoggingAspect, PerformanceAspect et ExceptionHandlingAspect.",
       "item": [
         {
-          "name": "1. Tests Aspects AOP",
-          "description": "Appels REST passant par les services interceptés par AOP.",
-          "item": [
+          "name": "GET — LoggingAspect (appel service normal)",
+          "event": [
             {
-              "name": "GET - [LoggingAspect] Journalisation appel service",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/vehicules/{{vehiculeId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "vehicules",
-                    "{{vehiculeId}}"
-                  ]
-                },
-                "description": "Vérifier dans la console : `Appel de obtenirParId avec les paramètres : [...]`, `Fin d'exécution de ...` et `Temps d'exécution`."
-              }
-            },
-            {
-              "name": "GET - [PerformanceAspect] Alerte > 1000 ms",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 200', function () {",
-                      "    pm.response.to.have.status(200);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/vehicules/test-performance",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "vehicules",
-                    "test-performance"
-                  ]
-                },
-                "description": "Exécute une boucle de ~1.5s dans `VehiculeServiceImpl.testerPerformanceAOP()`.\n- **Logs attendus** : `ALERTE PERFORMANCE : testerPerformanceAOP a dépassé 1000 ms`."
-              }
-            },
-            {
-              "name": "GET - [ExceptionHandlingAspect] Interception @AfterThrowing",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test('Statut HTTP attendu : 500', function () {",
-                      "    pm.response.to.have.status(500);",
-                      "});"
-                    ],
-                    "type": "text/javascript"
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/agences/test-exception",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "agences",
-                    "test-exception"
-                  ]
-                },
-                "description": "Déclenche volontairement une `IllegalStateException` dans `AgenceServiceImpl.testerExceptionAOP()`.\n- **Attendu** : HTTP `500` + log `[ERROR] Exception dans la méthode testerExceptionAOP`."
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/{{vehiculeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "{{vehiculeId}}"
+              ]
+            },
+            "description": "Vérifier `Appel de ...` et `Fin d'exécution de ...` dans IntelliJ."
+          }
+        },
+        {
+          "name": "GET — PerformanceAspect (alerte > 1000 ms)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/test-performance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vehicules",
+                "test-performance"
+              ]
+            },
+            "description": "Vérifier `ALERTE PERFORMANCE` dans IntelliJ."
+          }
+        },
+        {
+          "name": "GET — ExceptionHandlingAspect (@AfterThrowing)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statut HTTP attendu : 500', function () {",
+                  "    pm.response.to.have.status(500);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agences/test-exception",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agences",
+                "test-exception"
+              ]
+            },
+            "description": "Vérifier `[ERROR] Exception dans la méthode testerExceptionAOP` dans IntelliJ."
+          }
         }
       ]
     }
